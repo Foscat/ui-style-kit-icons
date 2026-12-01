@@ -32,6 +32,54 @@ The runtime resolves supported icon aliases such as `chart` to
 `chart-bar`. Unknown icon families fail with a `RangeError` instead of
 silently substituting unrelated artwork.
 
+### Consumer quick start
+
+Choose a single icon family at the application root or let icons follow the
+nearest UI Style Kit preset. Individual icons need only their semantic name
+unless they need an explicit family override.
+
+```html
+<html data-ui="minimal-saas" data-theme="midnight-gold" data-mode="dark">
+  <button type="button">
+    <usk-icon name="save" variant="monochrome"></usk-icon>
+    Save changes
+  </button>
+</html>
+```
+
+Family precedence is explicit `pack`, nearest `data-icon-pack`, nearest
+`data-ui`, then the runtime default (Organic Modern). An unsupported family
+or icon is an error, not a request for a substitute. Search the studio by
+canonical name, label, keyword, category or registered alias. Its inspector
+can copy the exact custom-element markup for the selected family and paint.
+
+#### Deploy the assets once
+
+The runtime fetches SVG files. Bundlers do not necessarily copy these assets
+merely because the JavaScript is imported. For a fixed-family application,
+copy the required `svg/<family>/` and/or `monochrome/<family>/` directories
+from the installed package into a public directory, preserving their paths.
+For a style-switching application, include the relevant families in both
+variants as needed. Set the public package-root URL once:
+
+```js
+import "ui-style-kit-icons/css.css";
+import { setAssetBaseUrl } from "ui-style-kit-icons/element";
+
+setAssetBaseUrl(new URL("./vendor/ui-style-kit-icons/", document.baseURI));
+```
+
+The example assumes the deployed page and vendor directory share a parent.
+Adjust the URL for routed applications and verify a resolved SVG returns
+HTTP 200. Use `resolveIconUrl(name, family)` to inspect the effective URL.
+For cross-origin hosting, the SVG host must permit the runtime's fetch.
+Prefer a same-origin public directory for predictable deployments.
+
+For fully offline single-file HTML, use the Studio's Copy SVG action and
+embed the exported SVG directly; runtime fetches from `file:` are not
+reliably supported. Themed exports are a snapshot of the chosen palette;
+one-ink inline artwork can inherit `currentColor`.
+
 ## Public package surface
 
 - `ui-style-kit-icons/element` — runtime and `<usk-icon>` custom element
