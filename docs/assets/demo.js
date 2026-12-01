@@ -241,6 +241,11 @@
     return copyCode(markup, 'element markup');
   });
 
+  byId('copy-inherited').addEventListener('click', () => {
+    const variant = controls.paint.value === 'monochrome' ? 'monochrome' : 'themed';
+    return copyCode(`<usk-icon name="${selection}" variant="${variant}"></usk-icon>`, 'inherited element markup');
+  });
+
   applyFamily(family);
   renderFilter();
 })();

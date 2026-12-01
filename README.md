@@ -1,10 +1,10 @@
 # UI Style Kit Icons
 
-UI Style Kit Icons 2.0.0 publishes 174 canonical icons across 20 theme-aware families.
+UI Style Kit Icons 2.0.1 publishes 174 canonical icons across 20 theme-aware families.
 Every family includes themed and monochrome SVGs on a
 24 × 24 grid, for 6,960 source assets in Collection 01.
 
-- Package version: `2.0.0`
+- Package version: `2.0.1`
 - Contract version: `1`
 - UI Style Kit CSS compatibility: `ui-style-kit-css >=2.7.1 <3`
 - [Interactive demo](https://foscat.github.io/ui-style-kit-icons/)
@@ -79,6 +79,24 @@ For fully offline single-file HTML, use the Studio's Copy SVG action and
 embed the exported SVG directly; runtime fetches from `file:` are not
 reliably supported. Themed exports are a snapshot of the chosen palette;
 one-ink inline artwork can inherit `currentColor`.
+
+### Common integration checks
+
+| Symptom | First check |
+| --- | --- |
+| No icon element renders | Import the element module; inspect custom element registration. |
+| Element exists but SVG does not load | Check the deployed asset root and the exact resolved URL. |
+| Wrong visual family | Inspect explicit `pack`, scoped `data-icon-pack`, and nearest `data-ui`. |
+| Unknown icon name | Search the canonical catalog or registered aliases; do not invent a path. |
+| Wrong color | Check themed versus monochrome paint and inherited tokens. |
+| Standalone HTML fails offline | Embed a copied inline SVG instead of fetching local files. |
+
+Use `iconNames(family)`, `normalizeIconName(name)`, and the existing
+`contract.json` export to discover supported names programmatically.
+The published TypeScript declarations expose the current name, family and
+runtime contracts; use editor autocomplete and inspect the exported types. The Studio can copy either an explicit family or a
+scope-inherited element. Use explicit family markup for a fixed visual
+identity and inherited markup when the application changes styles.
 
 ## Public package surface
 

@@ -153,6 +153,11 @@ async function verifyDesktopDemo(browser) {
     throw new Error(`Unexpected copied element: ${markup}`);
   }
   await page.locator("#copy-dialog button").click();
+  await page.locator("#copy-inherited").click();
+  if (await page.locator("#copy-code").inputValue() !== '<usk-icon name="chart-bar" variant="monochrome"></usk-icon>') {
+    throw new Error("Inherited markup must omit the explicit family.");
+  }
+  await page.locator("#copy-dialog button").click();
   await page.locator("#clear-filters").click();
   if (await page.locator(".icon-tile:not([hidden])").count() !== 174) {
     throw new Error("Clear filters did not restore the complete catalog.");

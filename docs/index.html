@@ -87,7 +87,8 @@
         <pre><code>import "ui-style-kit-icons/css.css";
 import "ui-style-kit-icons/element";</code></pre>
         <p>Icons inherit the nearest UI style or icon-pack scope. Deploy the SVG folders at a public URL and configure <code>setAssetBaseUrl</code> when your bundler does not copy them. For single-file HTML, copy inline SVG instead.</p>
-        <p><a href="https://github.com/Foscat/ui-style-kit-icons#consumer-quick-start">Asset deployment and integration guide</a></p>
+        <p><a href="https://github.com/Foscat/ui-style-kit-icons#consumer-quick-start">Asset deployment and integration guide</a> · <a href="https://github.com/Foscat/ui-style-kit-icons/blob/main/contract/icon-contract.md">Canonical icon reference</a></p>
+        <p>Missing icon? Check the element import, registered name, selected family, asset URL, and paint variant before adding local CSS.</p>
       </details>
     </section>
     <noscript><p class="usk-alert">Enable JavaScript to switch styles and browse the collection.</p></noscript>
@@ -138,6 +139,8 @@ import "ui-style-kit-icons/element";</code></pre>
             <button class="usk-button" data-ui-variant="secondary" id="copy" type="button">Copy SVG</button>
           </div>
           <button class="usk-button" data-ui-variant="secondary" id="copy-element" type="button">Copy element markup</button>
+          <button class="usk-button" data-ui-variant="secondary" id="copy-inherited" type="button">Copy inherited-family markup</button>
+          <p class="export-note">Inherited markup follows your application’s icon-pack or UI style scope.</p>
           <p class="export-note" id="export-note">Themed downloads use the current palette.</p>
           <a class="back-to-icons" href="#gallery">Back to icons ↑</a>
           <p class="sr-only" id="announcement" role="status"></p>
@@ -147,7 +150,7 @@ import "ui-style-kit-icons/element";</code></pre>
   </main>
 
   <footer class="frame footer">
-    <p>UI Style Kit Icons <span aria-hidden="true">/</span> Collection 01</p>
+    <p>UI Style Kit Icons <span aria-hidden="true">/</span> Collection 01 · 2.0.1</p>
     <p><a href="https://github.com/Foscat/ui-style-kit-icons">GitHub repository</a> · UI Style Kit CSS 2.7.1 · Motion Style CSS 1.0.0</p>
   </footer>
 

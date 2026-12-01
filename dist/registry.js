@@ -1,5 +1,5 @@
 export const packageName = "ui-style-kit-icons";
-export const packageVersion = "2.0.0";
+export const packageVersion = "2.0.1";
 export const contractVersion = "1";
 export const requiredIconCount = 174;
 export const packCount = 20;
@@ -266,7 +266,7 @@ export const packs = [
       "collection-01"
     ],
     "name": "ui-style-kit-icons-minimal-saas",
-    "version": "2.0.0",
+    "version": "2.0.1",
     "contractVersion": "1",
     "style": "minimal-saas",
     "styleSource": "UI Style Kit Icons Collection 01",
@@ -2735,7 +2735,7 @@ export const packs = [
       "collection-01"
     ],
     "name": "ui-style-kit-icons-bento",
-    "version": "2.0.0",
+    "version": "2.0.1",
     "contractVersion": "1",
     "style": "bento",
     "styleSource": "UI Style Kit Icons Collection 01",
@@ -5204,7 +5204,7 @@ export const packs = [
       "collection-01"
     ],
     "name": "ui-style-kit-icons-maximalist",
-    "version": "2.0.0",
+    "version": "2.0.1",
     "contractVersion": "1",
     "style": "maximalist",
     "styleSource": "UI Style Kit Icons Collection 01",
@@ -7673,7 +7673,7 @@ export const packs = [
       "collection-01"
     ],
     "name": "ui-style-kit-icons-bauhaus",
-    "version": "2.0.0",
+    "version": "2.0.1",
     "contractVersion": "1",
     "style": "bauhaus",
     "styleSource": "UI Style Kit Icons Collection 01",
@@ -10142,7 +10142,7 @@ export const packs = [
       "collection-01"
     ],
     "name": "ui-style-kit-icons-tactile",
-    "version": "2.0.0",
+    "version": "2.0.1",
     "contractVersion": "1",
     "style": "tactile",
     "styleSource": "UI Style Kit Icons Collection 01",
@@ -12611,7 +12611,7 @@ export const packs = [
       "collection-01"
     ],
     "name": "ui-style-kit-icons-brutalism",
-    "version": "2.0.0",
+    "version": "2.0.1",
     "contractVersion": "1",
     "style": "brutalism",
     "styleSource": "UI Style Kit Icons Collection 01",
@@ -15080,7 +15080,7 @@ export const packs = [
       "collection-01"
     ],
     "name": "ui-style-kit-icons-cyberpunk",
-    "version": "2.0.0",
+    "version": "2.0.1",
     "contractVersion": "1",
     "style": "cyberpunk",
     "styleSource": "UI Style Kit Icons Collection 01",
@@ -17549,7 +17549,7 @@ export const packs = [
       "collection-01"
     ],
     "name": "ui-style-kit-icons-y2k",
-    "version": "2.0.0",
+    "version": "2.0.1",
     "contractVersion": "1",
     "style": "y2k",
     "styleSource": "UI Style Kit Icons Collection 01",
@@ -20018,7 +20018,7 @@ export const packs = [
       "collection-01"
     ],
     "name": "ui-style-kit-icons-retro-glass",
-    "version": "2.0.0",
+    "version": "2.0.1",
     "contractVersion": "1",
     "style": "retro-glass",
     "styleSource": "UI Style Kit Icons Collection 01",
@@ -22487,7 +22487,7 @@ export const packs = [
       "collection-01"
     ],
     "name": "ui-style-kit-icons-editorial-luxe",
-    "version": "2.0.0",
+    "version": "2.0.1",
     "contractVersion": "1",
     "style": "editorial-luxe",
     "styleSource": "UI Style Kit Icons Collection 01",
@@ -24956,7 +24956,7 @@ export const packs = [
       "collection-01"
     ],
     "name": "ui-style-kit-icons-organic-modern",
-    "version": "2.0.0",
+    "version": "2.0.1",
     "contractVersion": "1",
     "style": "organic-modern",
     "styleSource": "UI Style Kit Icons Collection 01",
@@ -27425,7 +27425,7 @@ export const packs = [
       "collection-01"
     ],
     "name": "ui-style-kit-icons-industrial-utility",
-    "version": "2.0.0",
+    "version": "2.0.1",
     "contractVersion": "1",
     "style": "industrial-utility",
     "styleSource": "UI Style Kit Icons Collection 01",
@@ -29894,7 +29894,7 @@ export const packs = [
       "collection-01"
     ],
     "name": "ui-style-kit-icons-technical-blueprint",
-    "version": "2.0.0",
+    "version": "2.0.1",
     "contractVersion": "1",
     "style": "technical-blueprint",
     "styleSource": "UI Style Kit Icons Collection 01",
@@ -32363,7 +32363,7 @@ export const packs = [
       "collection-01"
     ],
     "name": "ui-style-kit-icons-art-deco",
-    "version": "2.0.0",
+    "version": "2.0.1",
     "contractVersion": "1",
     "style": "art-deco",
     "styleSource": "UI Style Kit Icons Collection 01",
@@ -34832,7 +34832,7 @@ export const packs = [
       "collection-01"
     ],
     "name": "ui-style-kit-icons-clay",
-    "version": "2.0.0",
+    "version": "2.0.1",
     "contractVersion": "1",
     "style": "clay",
     "styleSource": "UI Style Kit Icons Collection 01",
@@ -37301,7 +37301,7 @@ export const packs = [
       "collection-01"
     ],
     "name": "ui-style-kit-icons-data-terminal",
-    "version": "2.0.0",
+    "version": "2.0.1",
     "contractVersion": "1",
     "style": "data-terminal",
     "styleSource": "UI Style Kit Icons Collection 01",
@@ -39770,7 +39770,7 @@ export const packs = [
       "collection-01"
     ],
     "name": "ui-style-kit-icons-paper-editorial",
-    "version": "2.0.0",
+    "version": "2.0.1",
     "contractVersion": "1",
     "style": "paper-editorial",
     "styleSource": "UI Style Kit Icons Collection 01",
@@ -42239,7 +42239,7 @@ export const packs = [
       "collection-01"
     ],
     "name": "ui-style-kit-icons-neo-noir",
-    "version": "2.0.0",
+    "version": "2.0.1",
     "contractVersion": "1",
     "style": "neo-noir",
     "styleSource": "UI Style Kit Icons Collection 01",
@@ -44708,7 +44708,7 @@ export const packs = [
       "collection-01"
     ],
     "name": "ui-style-kit-icons-neumorphism",
-    "version": "2.0.0",
+    "version": "2.0.1",
     "contractVersion": "1",
     "style": "neumorphism",
     "styleSource": "UI Style Kit Icons Collection 01",
@@ -47177,7 +47177,7 @@ export const packs = [
       "collection-01"
     ],
     "name": "ui-style-kit-icons-retrofuturism",
-    "version": "2.0.0",
+    "version": "2.0.1",
     "contractVersion": "1",
     "style": "retrofuturism",
     "styleSource": "UI Style Kit Icons Collection 01",

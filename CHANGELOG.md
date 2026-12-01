@@ -2,6 +2,24 @@
 
 All notable changes to UI Style Kit Icons are documented in this file.
 
+## [2.0.1] - 2026-12-01
+
+### Documentation
+
+- Added consumer quick-start guidance, family precedence, asset deployment,
+  offline SVG usage, canonical name discovery, and troubleshooting.
+- Synchronized package and machine-readable version references.
+
+### Changed
+
+- Improved Icon Studio with visible aliases, filter reset, copy-ready element
+  markup, and explicit or inherited family usage examples.
+
+### Testing
+
+- Extended demo smoke checks for inspector aliases, clipboard fallback, and
+  filter reset. No change to artwork, alias registry, or public runtime API.
+
 ## [2.0.0] - 2026-11-08
 
 ### Added
