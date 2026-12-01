@@ -79,6 +79,18 @@
       <label class="config-field"><span>Icon paint</span><select class="usk-select" id="paint"><option value="svg">Themed</option><option value="monochrome">One ink</option></select></label>
       <label class="config-field size-control"><span>Icon size</span><select class="usk-select" id="size"><option value="16">16 px</option><option value="20">20 px</option><option value="24" selected>24 px</option><option value="32">32 px</option><option value="48">48 px</option></select></label>
     </section>
+    <section class="usk-card" aria-labelledby="consumer-quick-start">
+      <details>
+        <summary id="consumer-quick-start">Quick start · install and use icons</summary>
+        <p>Install <code>ui-style-kit-icons</code>, import the element and paint stylesheet, then use the inspector to copy a ready-to-use element.</p>
+        <pre><code>npm install ui-style-kit-icons</code></pre>
+        <pre><code>import "ui-style-kit-icons/css.css";
+import "ui-style-kit-icons/element";</code></pre>
+        <p>Icons inherit the nearest UI style or icon-pack scope. Deploy the SVG folders at a public URL and configure <code>setAssetBaseUrl</code> when your bundler does not copy them. For single-file HTML, copy inline SVG instead.</p>
+        <p><a href="https://github.com/Foscat/ui-style-kit-icons#consumer-quick-start">Asset deployment and integration guide</a> · <a href="https://github.com/Foscat/ui-style-kit-icons/blob/main/contract/icon-contract.md">Canonical icon reference</a></p>
+        <p>Missing icon? Check the element import, registered name, selected family, asset URL, and paint variant before adding local CSS.</p>
+      </details>
+    </section>
     <noscript><p class="usk-alert">Enable JavaScript to switch styles and browse the collection.</p></noscript>
 
     <div class="workspace" id="workspace">
@@ -93,10 +105,11 @@
         <div class="filters" role="group" aria-label="Filter icons">
           <label class="search-field">
             <span class="sr-only">Search icons</span><span class="search-mark" data-glyph="search" aria-hidden="true"></span>
-            <input class="usk-input" id="search" type="search" placeholder="Search icons…">
+            <input class="usk-input" id="search" type="search" placeholder="Search names, keywords or aliases…">
           </label>
           <label><span class="sr-only">Category</span><select class="usk-select" id="category"><option value="">All categories</option></select></label>
         </div>
+        <button class="usk-button" data-ui-variant="secondary" id="clear-filters" type="button">Clear filters</button>
         <div id="catalog-motion" class="catalog-motion">
           <div class="catalog" id="icons"></div>
           <p class="usk-card empty" id="empty" hidden>No icons match. Try a different search or category.</p>
@@ -117,6 +130,7 @@
             <h2 id="inspector-title" tabindex="-1">Home</h2>
             <code id="icon-name">home</code>
           </div>
+          <p id="icon-aliases" class="export-note"></p>
           <ul class="size-samples" id="size-samples" aria-label="Icon at 16, 24, and 32 pixels"></ul>
           <div class="actions">
             <button class="usk-button" data-ui-variant="primary" id="download" type="button">
@@ -124,6 +138,9 @@
             </button>
             <button class="usk-button" data-ui-variant="secondary" id="copy" type="button">Copy SVG</button>
           </div>
+          <button class="usk-button" data-ui-variant="secondary" id="copy-element" type="button">Copy element markup</button>
+          <button class="usk-button" data-ui-variant="secondary" id="copy-inherited" type="button">Copy inherited-family markup</button>
+          <p class="export-note">Inherited markup follows your application’s icon-pack or UI style scope.</p>
           <p class="export-note" id="export-note">Themed downloads use the current palette.</p>
           <a class="back-to-icons" href="#gallery">Back to icons ↑</a>
           <p class="sr-only" id="announcement" role="status"></p>
@@ -133,14 +150,14 @@
   </main>
 
   <footer class="frame footer">
-    <p>UI Style Kit Icons <span aria-hidden="true">/</span> Collection 01</p>
+    <p>UI Style Kit Icons <span aria-hidden="true">/</span> Collection 01 · 2.0.1</p>
     <p><a href="https://github.com/Foscat/ui-style-kit-icons">GitHub repository</a> · UI Style Kit CSS 2.7.1 · Motion Style CSS 1.0.0</p>
   </footer>
 
   <dialog id="copy-dialog" aria-labelledby="copy-title">
     <h2 id="copy-title">Copy SVG</h2>
     <p>Select the code to copy it.</p>
-    <label><span class="sr-only">SVG markup</span><textarea class="usk-textarea" id="copy-code" readonly rows="7"></textarea></label>
+    <label><span class="sr-only">Code to copy</span><textarea class="usk-textarea" id="copy-code" readonly rows="7"></textarea></label>
     <form method="dialog"><button class="usk-button" type="submit">Close</button></form>
   </dialog>
 </body>

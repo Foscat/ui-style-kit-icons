@@ -1,10 +1,10 @@
 # UI Style Kit Icons
 
-UI Style Kit Icons 2.0.0 publishes 174 canonical icons across 20 theme-aware families.
+UI Style Kit Icons 2.0.1 publishes 174 canonical icons across 20 theme-aware families.
 Every family includes themed and monochrome SVGs on a
 24 × 24 grid, for 6,960 source assets in Collection 01.
 
-- Package version: `2.0.0`
+- Package version: `2.0.1`
 - Contract version: `1`
 - UI Style Kit CSS compatibility: `ui-style-kit-css >=2.7.1 <3`
 - [Interactive demo](https://foscat.github.io/ui-style-kit-icons/)
@@ -31,6 +31,72 @@ import "ui-style-kit-icons/css.css";
 The runtime resolves supported icon aliases such as `chart` to
 `chart-bar`. Unknown icon families fail with a `RangeError` instead of
 silently substituting unrelated artwork.
+
+### Consumer quick start
+
+Choose a single icon family at the application root or let icons follow the
+nearest UI Style Kit preset. Individual icons need only their semantic name
+unless they need an explicit family override.
+
+```html
+<html data-ui="minimal-saas" data-theme="midnight-gold" data-mode="dark">
+  <button type="button">
+    <usk-icon name="save" variant="monochrome"></usk-icon>
+    Save changes
+  </button>
+</html>
+```
+
+Family precedence is explicit `pack`, nearest `data-icon-pack`, nearest
+`data-ui`, then the runtime default (Organic Modern). An unsupported family
+or icon is an error, not a request for a substitute. Search the studio by
+canonical name, label, keyword, category or registered alias. Its inspector
+can copy the exact custom-element markup for the selected family and paint.
+
+#### Deploy the assets once
+
+The runtime fetches SVG files. Bundlers do not necessarily copy these assets
+merely because the JavaScript is imported. For a fixed-family application,
+copy the required `svg/<family>/` and/or `monochrome/<family>/` directories
+from the installed package into a public directory, preserving their paths.
+For a style-switching application, include the relevant families in both
+variants as needed. Set the public package-root URL once:
+
+```js
+import "ui-style-kit-icons/css.css";
+import { setAssetBaseUrl } from "ui-style-kit-icons/element";
+
+setAssetBaseUrl(new URL("./vendor/ui-style-kit-icons/", document.baseURI));
+```
+
+The example assumes the deployed page and vendor directory share a parent.
+Adjust the URL for routed applications and verify a resolved SVG returns
+HTTP 200. Use `resolveIconUrl(name, family)` to inspect the effective URL.
+For cross-origin hosting, the SVG host must permit the runtime's fetch.
+Prefer a same-origin public directory for predictable deployments.
+
+For fully offline single-file HTML, use the Studio's Copy SVG action and
+embed the exported SVG directly; runtime fetches from `file:` are not
+reliably supported. Themed exports are a snapshot of the chosen palette;
+one-ink inline artwork can inherit `currentColor`.
+
+### Common integration checks
+
+| Symptom | First check |
+| --- | --- |
+| No icon element renders | Import the element module; inspect custom element registration. |
+| Element exists but SVG does not load | Check the deployed asset root and the exact resolved URL. |
+| Wrong visual family | Inspect explicit `pack`, scoped `data-icon-pack`, and nearest `data-ui`. |
+| Unknown icon name | Search the canonical catalog or registered aliases; do not invent a path. |
+| Wrong color | Check themed versus monochrome paint and inherited tokens. |
+| Standalone HTML fails offline | Embed a copied inline SVG instead of fetching local files. |
+
+Use `iconNames(family)`, `normalizeIconName(name)`, and the existing
+`contract.json` export to discover supported names programmatically.
+The published TypeScript declarations expose the current name, family and
+runtime contracts; use editor autocomplete and inspect the exported types. The Studio can copy either an explicit family or a
+scope-inherited element. Use explicit family markup for a fixed visual
+identity and inherited markup when the application changes styles.
 
 ## Public package surface
 

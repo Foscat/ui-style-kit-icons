@@ -98,6 +98,9 @@
     byId('inspector-title').textContent = label;
     byId('inspector-category').textContent = titleCase(category);
     byId('icon-name').textContent = selection;
+    const names = aliasesByIcon.get(selection) ?? [];
+    byId('icon-aliases').textContent = names.length
+      ? `Aliases: ${names.join(', ')}` : 'No registered aliases';
     largeIcon.innerHTML = draw(selection);
     byId('size-samples').innerHTML = samples.map((size) =>
       `<li><span aria-hidden="true">${draw(selection).replace('width="24" height="24"', `width="${size}" height="${size}"`)}</span><small>${size} px</small></li>`,
@@ -178,6 +181,12 @@
   controls.size.addEventListener('change', () => scope.style.setProperty('--catalog-size', `${controls.size.value}px`));
   controls.search.addEventListener('input', renderFilter);
   controls.category.addEventListener('change', renderFilter);
+  byId('clear-filters').addEventListener('click', () => {
+    controls.search.value = '';
+    controls.category.value = '';
+    renderFilter();
+    controls.search.focus();
+  });
   reduceMotion.addEventListener('change', ({ matches }) => {
     if (matches) switchFamily();
   });
@@ -211,19 +220,30 @@
     setTimeout(() => URL.revokeObjectURL(url), 1000);
     status.textContent = `Downloaded ${icons[selection].label} SVG`;
   });
-  byId('copy').addEventListener('click', async () => {
-    const svg = exportSvg();
+  async function copyCode(value, title) {
     try {
-      await navigator.clipboard.writeText(svg);
-      status.textContent = 'SVG copied';
+      await navigator.clipboard.writeText(value);
+      status.textContent = `${title} copied`;
     } catch {
       const dialog = byId('copy-dialog');
       const code = byId('copy-code');
-      code.value = svg;
+      byId('copy-title').textContent = `Copy ${title}`;
+      code.value = value;
       dialog.showModal();
       code.focus();
       code.select();
     }
+  }
+  byId('copy').addEventListener('click', () => copyCode(exportSvg(), 'SVG'));
+  byId('copy-element').addEventListener('click', () => {
+    const variant = controls.paint.value === 'monochrome' ? 'monochrome' : 'themed';
+    const markup = `<usk-icon name="${selection}" pack="${family}" variant="${variant}"></usk-icon>`;
+    return copyCode(markup, 'element markup');
+  });
+
+  byId('copy-inherited').addEventListener('click', () => {
+    const variant = controls.paint.value === 'monochrome' ? 'monochrome' : 'themed';
+    return copyCode(`<usk-icon name="${selection}" variant="${variant}"></usk-icon>`, 'inherited element markup');
   });
 
   applyFamily(family);

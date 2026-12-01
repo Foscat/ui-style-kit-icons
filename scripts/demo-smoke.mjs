@@ -135,6 +135,34 @@ async function verifyDesktopDemo(browser) {
     throw new Error(`Unexpected desktop demo state: ${JSON.stringify(state)}`);
   }
 
+  await page.locator('.icon-tile[data-icon="chart-bar"]').click();
+  if (!(await page.locator("#icon-aliases").textContent()).includes("chart")) {
+    throw new Error("Inspector did not expose the registered chart alias.");
+  }
+  await page.evaluate(() => {
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: {
+        writeText: async () => { throw new Error("Clipboard denied"); }
+      }
+    });
+  });
+  await page.locator("#copy-element").click();
+  const markup = await page.locator("#copy-code").inputValue();
+  if (markup !== '<usk-icon name="chart-bar" pack="technical-blueprint" variant="monochrome"></usk-icon>') {
+    throw new Error(`Unexpected copied element: ${markup}`);
+  }
+  await page.locator("#copy-dialog button").click();
+  await page.locator("#copy-inherited").click();
+  if (await page.locator("#copy-code").inputValue() !== '<usk-icon name="chart-bar" variant="monochrome"></usk-icon>') {
+    throw new Error("Inherited markup must omit the explicit family.");
+  }
+  await page.locator("#copy-dialog button").click();
+  await page.locator("#clear-filters").click();
+  if (await page.locator(".icon-tile:not([hidden])").count() !== 174) {
+    throw new Error("Clear filters did not restore the complete catalog.");
+  }
+
   if (browserEvents.length > 0) {
     throw new Error(`Console/page errors:\n${browserEvents.join("\n")}`);
   }
