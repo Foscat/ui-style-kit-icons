@@ -163,10 +163,36 @@
 .size-samples { display: grid; grid-template-columns: repeat(3, 1fr); list-style: none; gap: 4px; margin: 12px 0; border-block: 1px solid var(--ui-color-border); }
 .size-samples li { display: grid; justify-items: center; align-content: center; grid-template-rows: 34px 13px; align-items: center; gap: 4px; padding: 6px 2px; }
 .size-samples small { color: var(--ui-color-muted); font: 500 .65rem/1 ui-monospace, monospace; }
-.actions { display: flex; flex-wrap: wrap; gap: 6px; }
-.demo-scope .actions .usk-button { display: inline-flex; gap: 6px; align-items: center; justify-content: center; min-height: 40px; margin: 0; font-size: .79rem; flex: 1 1 auto; }
-.actions .usk-icon { width: 16px; height: 16px; }
-.actions [data-glyph] { color: inherit; }
+.export-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; margin-block-end: 6px; }
+.export-formats { display: flex; flex-wrap: wrap; gap: 4px; }
+.demo-scope .export-button.usk-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-inline-size: 32px;
+  min-block-size: 32px;
+  margin: 0;
+  padding: .2rem .55rem;
+  border-radius: 999px;
+  font-size: .75rem;
+  line-height: 1.2;
+}
+.export-button .usk-icon { width: 14px; height: 14px; }
+.export-button [data-glyph] { color: inherit; }
+.demo-scope .export-code.usk-textarea {
+  display: block;
+  inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: 0;
+  block-size: 8rem;
+  margin: 0;
+  padding: .45rem .55rem;
+  font: .74rem/1.45 ui-monospace, Consolas, monospace;
+  overflow: auto;
+  resize: none;
+}
+.copy-status { min-block-size: 1.2em; margin-block-start: 4px; font-size: .74rem; }
 .export-note { margin: 8px 0 0; color: var(--ui-color-muted); font-size: .74rem; }
 .back-to-icons { display: none; color: var(--ui-color-text); font-size: .79rem; margin-top: 8px; }
 .footer { display: flex; flex-wrap: wrap; gap: 6px 24px; justify-content: space-between; border-top: 1px solid var(--ui-color-border); margin-top: 32px; padding: 18px 0 28px; color: var(--ui-color-muted); font-size: .75rem; }

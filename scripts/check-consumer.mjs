@@ -13,6 +13,7 @@ import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { basename, join, sep } from "node:path";
 import { pathToFileURL } from "node:url";
+import { startScopedFixture } from "./scoped-fixture.mjs";
 
 const root = process.cwd();
 const packageJson = JSON.parse(
@@ -53,6 +54,8 @@ try {
   );
 
   const consumerRequire = createRequire(join(projectRoot, "package.json"));
+  const monochromeSpecifier =
+    "ui-style-kit-icons/slices/style/neo-noir/category/navigation/monochrome";
   const entrypoints = [
     "ui-style-kit-icons",
     "ui-style-kit-icons/element",
@@ -61,12 +64,15 @@ try {
     "ui-style-kit-icons/contract.json",
     "ui-style-kit-icons/css.css",
     "ui-style-kit-icons/css/all.css",
+    "ui-style-kit-icons/css/neo-noir.css",
     "ui-style-kit-icons/inline-svg",
     "ui-style-kit-icons/sprite.svg",
     "ui-style-kit-icons/sprites/organic-modern.svg",
     "ui-style-kit-icons/inline-sprites/organic-modern.inline.svg",
     "ui-style-kit-icons/svg/organic-modern/home.svg",
-    "ui-style-kit-icons/monochrome/organic-modern/home.svg"
+    "ui-style-kit-icons/monochrome/organic-modern/home.svg",
+    monochromeSpecifier,
+    "ui-style-kit-icons/slices/style/neo-noir/category/navigation/themed"
   ];
 
   for (const entrypoint of entrypoints) {
@@ -106,13 +112,34 @@ try {
   );
   assert.throws(() => runtime.getPack("synthwave"), RangeError);
 
+  const monochrome = await import(
+    pathToFileURL(consumerRequire.resolve(monochromeSpecifier)).href
+  );
+  assert.equal(monochrome.iconNames().length, 12);
+  await access(new URL(monochrome.resolveIconUrl("home")));
+  assert.throws(
+    () => monochrome.resolveIconUrl("home", undefined, undefined, "themed"),
+    RangeError
+  );
+
   // The optional peer must not be required for a clean standalone install.
   await assert.rejects(
     access(join(projectRoot, "node_modules", "ui-style-kit-css"))
   );
 
-  completed = true;
   console.log("Fresh standalone tarball install and public entrypoints passed.");
+  if (process.argv.includes("--serve")) {
+    const fixture = await startScopedFixture(
+      join(projectRoot, "node_modules", packageJson.name)
+    );
+    console.log(`Packed scoped icon fixture running at ${fixture.url}`);
+    await new Promise((resolve) => {
+      process.once("SIGINT", resolve);
+      process.once("SIGTERM", resolve);
+    });
+    await fixture.close();
+  }
+  completed = true;
 } finally {
   if (completed) {
     await removeSafeTemporaryDirectory(temporaryRoot);

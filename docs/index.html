@@ -118,13 +118,24 @@
             <code id="icon-name">home</code>
           </div>
           <ul class="size-samples" id="size-samples" aria-label="Icon at 16, 24, and 32 pixels"></ul>
-          <div class="actions">
-            <button class="usk-button" data-ui-variant="primary" id="download" type="button">
+          <div class="export-toolbar">
+            <div class="export-formats" role="group" aria-label="Code format">
+              <button class="usk-button export-button" data-ui-variant="primary" data-export-format="html" aria-pressed="true" type="button">HTML</button>
+              <button class="usk-button export-button" data-ui-variant="ghost" data-export-format="react" aria-pressed="false" type="button">React</button>
+              <button class="usk-button export-button" data-ui-variant="ghost" data-export-format="svg" aria-pressed="false" type="button">SVG</button>
+            </div>
+            <button class="usk-button export-button" data-ui-variant="secondary" id="copy" aria-label="Copy HTML" type="button">Copy</button>
+          </div>
+          <label class="sr-only" id="export-code-label" for="export-code">HTML code</label>
+          <textarea class="usk-textarea export-code" id="export-code" rows="5" wrap="soft" spellcheck="false" readonly></textarea>
+          <p class="copy-status" id="copy-status" role="status"></p>
+          <div id="svg-export" hidden>
+            <button class="usk-button export-button" data-ui-variant="ghost" id="download" type="button">
               <span data-glyph="download" aria-hidden="true"></span> Download SVG
             </button>
-            <button class="usk-button" data-ui-variant="secondary" id="copy" type="button">Copy SVG</button>
+            <p class="export-note" id="export-note">Themed downloads use the current palette.</p>
           </div>
-          <p class="export-note" id="export-note">Themed downloads use the current palette.</p>
+          <p class="export-note" id="export-setup"><a href="https://github.com/Foscat/ui-style-kit-icons#using-copied-icons">HTML and React setup</a></p>
           <a class="back-to-icons" href="#gallery">Back to icons ↑</a>
           <p class="sr-only" id="announcement" role="status"></p>
         </div>
@@ -138,9 +149,9 @@
   </footer>
 
   <dialog id="copy-dialog" aria-labelledby="copy-title">
-    <h2 id="copy-title">Copy SVG</h2>
-    <p>Select the code to copy it.</p>
-    <label><span class="sr-only">SVG markup</span><textarea class="usk-textarea" id="copy-code" readonly rows="7"></textarea></label>
+    <h2 id="copy-title">Copy code</h2>
+    <p>Copy the selected code.</p>
+    <label><span class="sr-only" id="copy-label">Icon code</span><textarea class="usk-textarea" id="copy-code" readonly rows="7"></textarea></label>
     <form method="dialog"><button class="usk-button" type="submit">Close</button></form>
   </dialog>
 </body>

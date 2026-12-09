@@ -9,6 +9,13 @@ import {
   type UiStyleKitCssMode,
   type UiStyleKitCssTheme
 } from "ui-style-kit-icons";
+import {
+  defineUiStyleIcon as defineScopedIcon,
+  iconNames as scopedIconNames,
+  resolveIconUrl as resolveScopedIcon,
+  type IconName as NavigationIcon,
+  type IconVariant as NavigationVariant
+} from "ui-style-kit-icons/slices/style/neo-noir/category/navigation/monochrome";
 
 const pack = getPack("organic-modern");
 const packId: IconPack = pack.id;
@@ -27,6 +34,19 @@ icon.addEventListener("usk-icon-load", (event) => {
   console.log(detail.name, detail.pack, detail.variant, detail.url);
 });
 
+const navigationName: NavigationIcon = scopedIconNames()[0];
+const navigationVariant: NavigationVariant = "monochrome";
+const scopedUrl: string = resolveScopedIcon(
+  navigationName,
+  "neo-noir",
+  undefined,
+  navigationVariant
+);
+const scopedElement: CustomElementConstructor | undefined =
+  defineScopedIcon("usk-navigation-icon");
+// @ts-expect-error The monochrome slice excludes the themed variant.
+resolveScopedIcon(navigationName, "neo-noir", undefined, "themed");
+
 console.log(
   packageVersion,
   contractVersion,
@@ -35,5 +55,7 @@ console.log(
   packTags,
   mode,
   theme,
-  variant
+  variant,
+  scopedUrl,
+  scopedElement
 );

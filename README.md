@@ -1,10 +1,10 @@
 # UI Style Kit Icons
 
-UI Style Kit Icons 2.0.0 publishes 174 canonical icons across 20 theme-aware families.
+UI Style Kit Icons 2.0.1 publishes 174 canonical icons across 20 theme-aware families.
 Every family includes themed and monochrome SVGs on a
 24 × 24 grid, for 6,960 source assets in Collection 01.
 
-- Package version: `2.0.0`
+- Package version: `2.0.1`
 - Contract version: `1`
 - UI Style Kit CSS compatibility: `ui-style-kit-css >=2.7.1 <3`
 - [Interactive demo](https://foscat.github.io/ui-style-kit-icons/)
@@ -32,12 +32,85 @@ The runtime resolves supported icon aliases such as `chart` to
 `chart-bar`. Unknown icon families fail with a `RangeError` instead of
 silently substituting unrelated artwork.
 
+## Using copied icons
+
+Select an icon in the Icon Studio and choose **HTML**, **React**, or **SVG** to
+preview its code. **Copy** copies the displayed snippet. HTML gives you a
+`<usk-icon>` element, and the React component can be saved as
+`StudioIcon.jsx`. Both include the selected family, variant, size, and accessible
+label. The SVG preview also offers **Download SVG**.
+
+Register the custom element once at your app's entry point. Set its asset base
+to the directory where you serve your icons.
+
+```js
+import { setAssetBaseUrl } from "ui-style-kit-icons/element";
+
+setAssetBaseUrl("/vendor/ui-style-kit-icons/");
+```
+
+Keep the package's `svg/<family>/` and `monochrome/<family>/` paths for the
+assets you serve. Load the [paint stylesheet](#install) for themed icons.
+Monochrome icons inherit the surrounding text color. For a smaller runtime,
+register a [matching slice](#scoped-imports) at the same app boundary.
+
+## Scoped imports
+
+Choose a style, an icon category, an artwork variant, or a combination under
+`ui-style-kit-icons/slices/`. Use canonical IDs and place the selectors in style,
+category, variant order. An omitted selector includes all values for that dimension.
+
+| Selection | Import |
+| --- | --- |
+| One style | `ui-style-kit-icons/slices/style/neo-noir` |
+| One category | `ui-style-kit-icons/slices/category/navigation` |
+| One variant | `ui-style-kit-icons/slices/monochrome` or `ui-style-kit-icons/slices/themed` |
+| Style, category, and variant | `ui-style-kit-icons/slices/style/neo-noir/category/navigation/monochrome` |
+
+```js
+import {
+  defineUiStyleIcon,
+  resolveIconUrl,
+  setAssetBaseUrl
+} from "ui-style-kit-icons/slices/style/neo-noir/category/navigation/monochrome";
+
+setAssetBaseUrl("/vendor/ui-style-kit-icons/");
+defineUiStyleIcon();
+
+const homeUrl = resolveIconUrl("home");
+```
+
+```html
+<usk-icon name="home" label="Home"></usk-icon>
+```
+
+Use `defineUiStyleIcon("usk-navigation-icon")` when another runtime already owns
+`usk-icon`. Each imported slice has its own asset base. The element defaults to
+its selected family and variant, or to Organic Modern and themed artwork when
+those selectors are omitted. It can inherit a supported family from `data-ui`.
+Explicit `pack`, `data-icon-pack`, and `variant` selections must belong to the slice.
+
+For a single themed style, import its paint with
+`import "ui-style-kit-icons/css/neo-noir.css"`. That stylesheet supplies shared
+paint tokens and Neo-Noir overrides. Monochrome SVGs inherit `currentColor`.
+Direct SVG imports such as `ui-style-kit-icons/monochrome/neo-noir/home.svg` work
+without registering an element.
+
+The npm tarball contains the full collection. A scoped entry loads the selected
+metadata and fetches SVGs on demand. When bundling the runtime for the web, host
+the SVG files used by the app under its asset base, keeping their
+`svg/<family>/` or `monochrome/<family>/` paths. Use `iconNames()` to list the
+canonical IDs in a slice. See the [generated scoped API](contract/scoped-api.md)
+for the supported runtime functions.
+
 ## Public package surface
 
 - `ui-style-kit-icons/element` — runtime and `<usk-icon>` custom element
 - `ui-style-kit-icons/registry` — generated ESM registry
 - `ui-style-kit-icons/contract.json` — generated semantic contract
 - `ui-style-kit-icons/css.css` — combined family paint layer
+- `ui-style-kit-icons/css/<style>.css` — one style's paint layer
+- `ui-style-kit-icons/slices/*` — scoped element and SVG URL helpers
 - `ui-style-kit-icons/inline-svg` — browser-safe inline SVG normalization
 - `ui-style-kit-icons/svg/<family>/<icon-id>.svg` — themed artwork
 - `ui-style-kit-icons/monochrome/<family>/<icon-id>.svg` — one-ink artwork

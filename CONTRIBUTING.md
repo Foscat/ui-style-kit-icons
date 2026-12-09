@@ -18,6 +18,9 @@ npm run demo:build
 Add or update one focused test before changing runtime behavior. Run that test
 again after the implementation, then continue through the remaining checks.
 
+When the scoped runtime JSDoc changes, run `npm run docs:build` and include the
+generated API reference. Use `npm run docs:check` to verify the reference.
+
 Before opening a pull request, run:
 
 ```sh

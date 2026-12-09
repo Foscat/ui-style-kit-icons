@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Scoped icon package fixture</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="__PAINT_URL__">
+    <script type="importmap">__IMPORT_MAP__</script>
+    <style>
+      body { margin: 2rem; background: #182035; color: #f0b066; font: 1rem system-ui; }
+      main { display: grid; gap: 1rem; max-width: 30rem; }
+      section { min-height: 3.5rem; }
+      output { margin-inline-start: 0.5rem; }
+    </style>
+  </head>
+  <body class="usk-icons-theme" data-ui="bento" data-theme="arctic-indigo" data-mode="dark">
+    <main>
+      <h1>Scoped icon package fixture</h1>
+      <section aria-label="Monochrome artwork">
+        <usk-icon id="mono" name="home" label="Monochrome home" size="32px"></usk-icon>
+        <output id="mono-status">Loading monochrome</output>
+      </section>
+      <section aria-label="Themed artwork">
+        <usk-themed-icon id="themed" name="home" label="Themed home" size="32px"></usk-themed-icon>
+        <output id="themed-status">Loading themed</output>
+      </section>
+      <div>
+        <button id="reject" type="button">Request cart</button>
+        <button id="restore" type="button">Restore home</button>
+      </div>
+    </main>
+    <script type="module">
+      import { defineUiStyleIcon as defineMonochrome } from
+        "ui-style-kit-icons/slices/style/neo-noir/category/navigation/monochrome";
+      import { defineUiStyleIcon as defineThemed } from
+        "ui-style-kit-icons/slices/style/neo-noir/category/navigation/themed";
+
+      /**
+       * Exposes the actual loading outcome to the fixture operator.
+       *
+       * @param {string} id Icon element ID.
+       * @returns {HTMLElement} Icon element.
+       */
+      function observeIcon(id) {
+        const icon = document.getElementById(id);
+        const status = document.getElementById(id + "-status");
+        icon.addEventListener("usk-icon-load", () => { status.textContent = "Ready"; });
+        icon.addEventListener("usk-icon-error", ({ detail }) => {
+          status.textContent = detail.error.message;
+        });
+        return icon;
+      }
+
+      const mono = observeIcon("mono");
+      observeIcon("themed");
+      defineMonochrome();
+      defineThemed("usk-themed-icon");
+      mono.dataset.startedLoading = String(mono.hasAttribute("data-loading"));
+      mono.dataset.loadingWidth = mono.getBoundingClientRect().width;
+
+      document.getElementById("reject").addEventListener("click", () => {
+        mono.setAttribute("name", "cart");
+      });
+      document.getElementById("restore").addEventListener("click", () => {
+        mono.setAttribute("name", "home");
+      });
+    </script>
+  </body>
+</html>

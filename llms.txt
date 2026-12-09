@@ -1,6 +1,6 @@
 # UI Style Kit Icons
 
-Source version: 2.0.0
+Source version: 2.0.1
 Contract version: 1
 Collection: 01
 Repository: https://github.com/Foscat/ui-style-kit-icons
@@ -17,6 +17,11 @@ Primary imports:
 - ui-style-kit-icons/registry
 - ui-style-kit-icons/contract.json
 - ui-style-kit-icons/css.css
+- ui-style-kit-icons/css/<style>.css
+- ui-style-kit-icons/slices/style/<style>
+- ui-style-kit-icons/slices/category/<category>
+- ui-style-kit-icons/slices/themed
+- ui-style-kit-icons/slices/monochrome
 - ui-style-kit-icons/inline-svg
 - ui-style-kit-icons/svg/<family>/<icon-id>.svg
 - ui-style-kit-icons/monochrome/<family>/<icon-id>.svg
@@ -24,6 +29,11 @@ Primary imports:
 The custom element defaults to Organic Modern. Use pack or data-icon-pack to
 choose a family and variant="monochrome" for one-ink artwork. Unknown retired
 families fail instead of resolving to unrelated artwork.
+
+Combine slice selectors in style, category, variant order. For example,
+ui-style-kit-icons/slices/style/neo-noir/category/navigation/monochrome exposes
+only Neo-Noir navigation icons in one ink. Call the slice's defineUiStyleIcon()
+to register its element. See contract/scoped-api.md for the scoped functions.
 
 The paint layer aligns with ui-style-kit-css >=2.7.1 <3 and supports 25 palettes
 in light, dark, and contrast modes. Motion Style CSS 1.0.0 is vendored only for
