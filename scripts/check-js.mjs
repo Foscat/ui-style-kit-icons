@@ -5,6 +5,7 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 
 const root = process.cwd();
+const generatedSlices = path.join(root, "dist", "slices");
 const ignoredDirs = new Set([
   ".agents",
   ".codex",
@@ -48,6 +49,8 @@ const publicSubpaths = [
   "ui-style-kit-icons/contract.json",
   "ui-style-kit-icons/css.css",
   "ui-style-kit-icons/css/all.css",
+  "ui-style-kit-icons/css/neo-noir.css",
+  "ui-style-kit-icons/slices/style/neo-noir/category/navigation/monochrome",
   "ui-style-kit-icons/inline-svg",
   "ui-style-kit-icons/sprite.svg",
   "ui-style-kit-icons/sprites/organic-modern.svg",
@@ -81,8 +84,10 @@ function collectJavaScriptFiles(dir) {
 
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     if (entry.isDirectory()) {
-      if (!ignoredDirs.has(entry.name)) {
-        discovered.push(...collectJavaScriptFiles(path.join(dir, entry.name)));
+      const child = path.join(dir, entry.name);
+      // The slice contract test imports the generated modules in one process.
+      if (!ignoredDirs.has(entry.name) && child !== generatedSlices) {
+        discovered.push(...collectJavaScriptFiles(child));
       }
       continue;
     }

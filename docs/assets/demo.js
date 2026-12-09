@@ -16,6 +16,14 @@
   const inspectorMotion = byId('inspector-motion');
   const largeIcon = byId('large-icon');
   const status = byId('announcement');
+  const exportCode = byId('export-code');
+  const inheritStyle = byId('inherit-style');
+  const clearFiltersButton = byId('clear-filters');
+  const formatButtons = [...document.querySelectorAll('[data-export-format]')];
+  const copyButton = byId('copy');
+  const copyStatus = byId('copy-status');
+  const copyDialog = byId('copy-dialog');
+  const copyCode = byId('copy-code');
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const compact = matchMedia('(max-width: 680px)');
   const workspace = byId('workspace');
@@ -34,6 +42,8 @@
   const slots = [...document.querySelectorAll('[data-glyph]')];
   let family = scope.dataset.ui;
   let selection = 'home';
+  let exportFormat = 'html';
+  let copyAttempt = 0;
 
   const titleCase = (id) => id.split('-')
     .map((word) => word[0].toUpperCase() + word.slice(1)).join(' ');
@@ -78,6 +88,11 @@
       ...(aliasesByIcon.get(name) ?? [])].join(' ').toLowerCase(),
   ]));
 
+  /**
+   * Applies the search and category filters and updates the catalog status.
+   *
+   * @returns {void}
+   */
   function renderFilter() {
     const words = controls.search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
     const category = controls.category.value;
@@ -91,17 +106,39 @@
     byId('results').textContent = shown === iconNames.length
       ? `${shown} icons` : `${shown} of ${iconNames.length}`;
     byId('empty').hidden = shown > 0;
+    clearFiltersButton.hidden = !controls.search.value && !category;
   }
 
+  /**
+   * Clears both catalog filters and returns keyboard focus to search.
+   *
+   * @returns {void}
+   */
+  function clearFilters() {
+    controls.search.value = '';
+    controls.category.value = '';
+    renderFilter();
+    controls.search.focus();
+  }
+
+  /**
+   * Renders the selected icon, its registered aliases, and its export code.
+   *
+   * @returns {void}
+   */
   function renderSelection() {
     const { label, category } = icons[selection];
+    const selectedAliases = aliasesByIcon.get(selection) ?? [];
     byId('inspector-title').textContent = label;
     byId('inspector-category').textContent = titleCase(category);
     byId('icon-name').textContent = selection;
+    byId('icon-alias-names').textContent = selectedAliases.join(', ');
+    byId('icon-aliases').hidden = selectedAliases.length === 0;
     largeIcon.innerHTML = draw(selection);
     byId('size-samples').innerHTML = samples.map((size) =>
       `<li><span aria-hidden="true">${draw(selection).replace('width="24" height="24"', `width="${size}" height="${size}"`)}</span><small>${size} px</small></li>`,
     ).join('');
+    renderExportCode();
   }
 
   function renderArtwork() {
@@ -171,13 +208,140 @@
     return new XMLSerializer().serializeToString(copy) + '\n';
   }
 
+  /**
+   * Serializes HTML or JSX attributes, including the family in explicit mode.
+   *
+   * @param {string} packAttribute Family attribute supported by the target.
+   * @returns {string[]} Escaped attributes in display order.
+   */
+  function iconAttributes(packAttribute) {
+    const familyAttribute = inheritStyle.checked ? {} : { [packAttribute]: family };
+    const attributes = {
+      name: selection,
+      ...familyAttribute,
+      variant: controls.paint.value === 'monochrome' ? 'monochrome' : 'themed',
+      size: `${controls.size.value}px`,
+      label: icons[selection].label,
+    };
+    return Object.entries(attributes).map(([name, value]) => {
+      const escaped = value.replaceAll('&', '&amp;').replaceAll('"', '&quot;')
+        .replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+      return `${name}="${escaped}"`;
+    });
+  }
+
+  /**
+   * Exports one HTML custom element for the current selection.
+   *
+   * @returns {string} Complete icon element markup.
+   */
+  function exportHtml() {
+    return `<usk-icon ${iconAttributes('pack').join(' ')}></usk-icon>`;
+  }
+
+  /**
+   * Exports a plain JSX component for the current selection.
+   *
+   * @returns {string} A default-exported React function component.
+   */
+  function exportReact() {
+    return [
+      'export default function StudioIcon() {',
+      '  return (',
+      '    <usk-icon',
+      ...iconAttributes('data-icon-pack').map((attribute) => `      ${attribute}`),
+      '    />',
+      '  );',
+      '}',
+    ].join('\n');
+  }
+
+  const exportFormats = {
+    html: { name: 'HTML', label: 'HTML element', build: exportHtml },
+    react: { name: 'React', label: 'React component', build: exportReact },
+    svg: { name: 'SVG', label: 'SVG markup', build: exportSvg },
+  };
+
+  /**
+   * Refreshes the visible snippet from the current icon and format.
+   *
+   * @returns {void}
+   */
+  function renderExportCode() {
+    const code = exportFormats[exportFormat].build();
+    if (exportCode.value === code) return;
+    exportCode.value = code;
+    exportCode.scrollTop = 0;
+    copyStatus.textContent = '';
+    copyAttempt += 1;
+  }
+
+  /**
+   * Selects an export format and exposes the corresponding controls.
+   *
+   * @param {string} format Format key selected by a badge.
+   * @returns {void}
+   */
+  function selectExportFormat(format) {
+    exportFormat = format;
+    for (const button of formatButtons) {
+      const selected = button.dataset.exportFormat === format;
+      button.setAttribute('aria-pressed', String(selected));
+      button.dataset.uiVariant = selected ? 'primary' : 'ghost';
+    }
+    const { name } = exportFormats[format];
+    byId('export-code-label').textContent = `${name} code`;
+    copyButton.setAttribute('aria-label', `Copy ${name}`);
+    byId('svg-export').hidden = format !== 'svg';
+    byId('export-inherit-mode').hidden = format === 'svg';
+    byId('export-setup').hidden = format === 'svg';
+    renderExportCode();
+  }
+
+  /**
+   * Copies the displayed snippet or selects it in the fallback dialog.
+   *
+   * @returns {Promise<void>}
+   */
+  async function copyIcon() {
+    const attempt = ++copyAttempt;
+    const { name, label } = exportFormats[exportFormat];
+    const code = exportCode.value;
+    copyStatus.textContent = `Copying ${name}…`;
+
+    try {
+      await navigator.clipboard.writeText(code);
+      if (attempt === copyAttempt) copyStatus.textContent = `${name} copied`;
+    } catch {
+      if (attempt !== copyAttempt) return;
+      copyStatus.textContent = '';
+      byId('copy-title').textContent = `Copy ${name}`;
+      byId('copy-label').textContent = label;
+      copyCode.value = code;
+      if (!copyDialog.open) copyDialog.showModal();
+      copyCode.focus();
+      copyCode.select();
+    }
+  }
+
   controls.style.addEventListener('change', switchFamily);
-  controls.theme.addEventListener('change', () => { scope.dataset.theme = controls.theme.value; });
-  controls.mode.addEventListener('change', () => { scope.dataset.mode = controls.mode.value; });
+  controls.theme.addEventListener('change', () => {
+    scope.dataset.theme = controls.theme.value;
+    renderExportCode();
+  });
+  controls.mode.addEventListener('change', () => {
+    scope.dataset.mode = controls.mode.value;
+    renderExportCode();
+  });
   controls.paint.addEventListener('change', renderArtwork);
-  controls.size.addEventListener('change', () => scope.style.setProperty('--catalog-size', `${controls.size.value}px`));
+  controls.size.addEventListener('change', () => {
+    scope.style.setProperty('--catalog-size', `${controls.size.value}px`);
+    renderExportCode();
+  });
   controls.search.addEventListener('input', renderFilter);
   controls.category.addEventListener('change', renderFilter);
+  clearFiltersButton.addEventListener('click', clearFilters);
+  inheritStyle.addEventListener('change', renderExportCode);
   reduceMotion.addEventListener('change', ({ matches }) => {
     if (matches) switchFamily();
   });
@@ -203,7 +367,8 @@
     else tile.focus();
   });
   byId('download').addEventListener('click', () => {
-    const url = URL.createObjectURL(new Blob([exportSvg()], { type: 'image/svg+xml' }));
+    if (exportFormat !== 'svg') return;
+    const url = URL.createObjectURL(new Blob([exportCode.value], { type: 'image/svg+xml' }));
     const link = document.createElement('a');
     link.href = url;
     link.download = `${family}-${selection}.svg`;
@@ -211,19 +376,14 @@
     setTimeout(() => URL.revokeObjectURL(url), 1000);
     status.textContent = `Downloaded ${icons[selection].label} SVG`;
   });
-  byId('copy').addEventListener('click', async () => {
-    const svg = exportSvg();
-    try {
-      await navigator.clipboard.writeText(svg);
-      status.textContent = 'SVG copied';
-    } catch {
-      const dialog = byId('copy-dialog');
-      const code = byId('copy-code');
-      code.value = svg;
-      dialog.showModal();
-      code.focus();
-      code.select();
-    }
+  for (const button of formatButtons) {
+    button.addEventListener('click', () => {
+      selectExportFormat(button.dataset.exportFormat);
+    });
+  }
+  copyButton.addEventListener('click', copyIcon);
+  copyDialog.addEventListener('close', () => {
+    copyButton.focus({ preventScroll: true });
   });
 
   applyFamily(family);

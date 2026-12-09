@@ -2,6 +2,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
+import { buildSlices } from "./build-slices.mjs";
 
 const root = process.cwd();
 const packageJson = await readJson("package.json");
@@ -36,10 +37,9 @@ const registry = {
 };
 
 await fs.mkdir(path.join(root, "dist"), { recursive: true });
-await fs.copyFile(
-  path.join(root, "src/ui-style-kit-icons.js"),
-  path.join(root, "dist/ui-style-kit-icons.js")
-);
+for (const module of ["ui-style-kit-icons.js", "icon-element.js", "scoped-runtime.js"]) {
+  await fs.copyFile(path.join(root, "src", module), path.join(root, "dist", module));
+}
 const paintCss = await fs.readFile(path.join(root, "paint/all.css"), "utf8");
 
 await writeFile("dist/ui-style-kit-icons.css", paintCss);
@@ -55,6 +55,7 @@ await fs.copyFile(
 await writeFile("dist/registry.json", JSON.stringify(registry, null, 2));
 await writeFile("dist/registry.js", registryModule(registry));
 await writeFile("dist/ui-style-kit-icons.d.ts", typeDefinitions(registry));
+await buildSlices(root, manifest, writeFile);
 
 console.log(
   `Built Collection 01 runtime and ${packs.length} families with ${iconIds.length} icons each.`

@@ -2,7 +2,9 @@
 import { spawn } from "node:child_process";
 import { once } from "node:events";
 import { chromium } from "playwright";
+import { verifyDemoCopy } from "./demo-copy-smoke.mjs";
 import { findOpenPort } from "./find-open-port.mjs";
+import { verifyScopedFixture } from "./scoped-fixture.mjs";
 
 const root = process.cwd();
 const host = process.env.HOST ?? "127.0.0.1";
@@ -34,9 +36,13 @@ if (!serverReady) {
 const browser = await chromium.launch({ headless: true });
 
 try {
-  await verifyDesktopDemo(browser);
-  await verifyMobileDemo(browser);
-  console.log("Collection 01 documentation demo smoke check passed.");
+  await verifyDemoCopy(browser, baseUrl);
+  if (!process.argv.includes("--copy-only")) {
+    await verifyDesktopDemo(browser);
+    await verifyMobileDemo(browser);
+    await verifyScopedFixture(browser, root);
+    console.log("Collection 01 documentation demo smoke check passed.");
+  }
 } finally {
   await browser.close();
   server.kill();

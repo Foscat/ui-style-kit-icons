@@ -1,6 +1,6 @@
 {
   "name": "ui-style-kit-icons",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Theme-aware and monochrome SVG icons for the UI Style Kit ecosystem.",
   "type": "module",
   "engines": {
@@ -23,6 +23,7 @@
   "sideEffects": [
     "dist/ui-style-kit-icons.js",
     "dist/*.css",
+    "dist/slices/paint/*.css",
     "paint/*.css"
   ],
   "scripts": {
@@ -30,6 +31,8 @@
     "assets:build": "node scripts/build-social-preview.mjs",
     "assets:check": "node scripts/check-collection.mjs",
     "contracts:write": "node scripts/sync-collection-contract.mjs",
+    "docs:build": "node scripts/generate-scoped-docs.mjs",
+    "docs:check": "node scripts/generate-scoped-docs.mjs --check",
     "coverage:build": "python scripts/build-coverage.py",
     "coverage:check": "python scripts/check-coverage.py",
     "demo": "node scripts/serve-demo.mjs",
@@ -44,12 +47,12 @@
     "check:package": "node scripts/check-package.mjs",
     "format:check": "node scripts/format-check.mjs",
     "test": "node --test tests/*.test.mjs",
-    "test:unit": "node --test tests/collection-assets.test.mjs tests/runtime-api.test.mjs tests/docs-links.test.mjs tests/pages-artifact.test.mjs",
+    "test:unit": "node --test tests/collection-assets.test.mjs tests/runtime-api.test.mjs tests/scoped-imports.test.mjs tests/docs-links.test.mjs tests/pages-artifact.test.mjs",
     "version:sync": "node scripts/sync-version.mjs",
-    "check": "npm run build && npm run assets:check && npm run coverage:check && npm run check:js && npm run check:types && npm run check:contracts && npm run pages:build && npm test && npm run format:check",
+    "check": "npm run build && npm run assets:check && npm run coverage:check && npm run check:js && npm run check:types && npm run check:contracts && npm run docs:check && npm run pages:build && npm test && npm run format:check",
     "verify": "npm run check && npm run check:package && npm run check:consumer",
     "release:verify": "npm run verify && npm run check:demo && npm run check:release && npm audit --audit-level=moderate",
-    "prepack": "npm run build && npm run assets:check && npm run check:js && npm run check:types && npm run check:contracts && npm run pages:build && npm run test:unit && npm run format:check",
+    "prepack": "npm run build && npm run assets:check && npm run check:js && npm run check:types && npm run check:contracts && npm run docs:check && npm run pages:build && npm run test:unit && npm run format:check",
     "prepublishOnly": "npm run release:verify"
   },
   "files": [
@@ -101,6 +104,12 @@
     "./all.css": "./dist/ui-style-kit-icons.all.css",
     "./css/all": "./dist/ui-style-kit-icons.all.css",
     "./css/all.css": "./dist/ui-style-kit-icons.all.css",
+    "./css/*.css": "./dist/slices/paint/*.css",
+    "./slices/*": {
+      "types": "./dist/slices/*.d.ts",
+      "import": "./dist/slices/*.js",
+      "default": "./dist/slices/*.js"
+    },
     "./paint": "./dist/ui-style-kit-icons.css",
     "./paint.css": "./dist/ui-style-kit-icons.css",
     "./paint/*": "./paint/*",
@@ -136,6 +145,7 @@
     }
   },
   "devDependencies": {
+    "jsdoc-to-markdown": "9.1.3",
     "playwright": "1.62.0",
     "typescript": "7.0.2",
     "ui-style-kit-css": "2.7.1"

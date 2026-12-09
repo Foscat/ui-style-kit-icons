@@ -17,6 +17,7 @@ const markdownDocuments = [
   "CONTRIBUTING.md",
   "SECURITY.md",
   "contract/icon-contract.md",
+  "contract/scoped-api.md",
   "reference/organic-modern-approval.md"
 ].map((file) => join(root, file));
 
@@ -43,6 +44,8 @@ test("published docs describe Collection 01 and the supported package surface", 
     "ui-style-kit-icons/registry",
     "ui-style-kit-icons/contract.json",
     "ui-style-kit-icons/css.css",
+    "ui-style-kit-icons/css/<style>.css",
+    "ui-style-kit-icons/slices/style/neo-noir/category/navigation/monochrome",
     "ui-style-kit-icons/inline-svg",
     "ui-style-kit-icons/svg/<family>/<icon-id>.svg",
     "ui-style-kit-icons/monochrome/<family>/<icon-id>.svg"
