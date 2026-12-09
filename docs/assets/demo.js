@@ -17,6 +17,8 @@
   const largeIcon = byId('large-icon');
   const status = byId('announcement');
   const exportCode = byId('export-code');
+  const inheritStyle = byId('inherit-style');
+  const clearFiltersButton = byId('clear-filters');
   const formatButtons = [...document.querySelectorAll('[data-export-format]')];
   const copyButton = byId('copy');
   const copyStatus = byId('copy-status');
@@ -86,6 +88,11 @@
       ...(aliasesByIcon.get(name) ?? [])].join(' ').toLowerCase(),
   ]));
 
+  /**
+   * Applies the search and category filters and updates the catalog status.
+   *
+   * @returns {void}
+   */
   function renderFilter() {
     const words = controls.search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
     const category = controls.category.value;
@@ -99,13 +106,34 @@
     byId('results').textContent = shown === iconNames.length
       ? `${shown} icons` : `${shown} of ${iconNames.length}`;
     byId('empty').hidden = shown > 0;
+    clearFiltersButton.hidden = !controls.search.value && !category;
   }
 
+  /**
+   * Clears both catalog filters and returns keyboard focus to search.
+   *
+   * @returns {void}
+   */
+  function clearFilters() {
+    controls.search.value = '';
+    controls.category.value = '';
+    renderFilter();
+    controls.search.focus();
+  }
+
+  /**
+   * Renders the selected icon, its registered aliases, and its export code.
+   *
+   * @returns {void}
+   */
   function renderSelection() {
     const { label, category } = icons[selection];
+    const selectedAliases = aliasesByIcon.get(selection) ?? [];
     byId('inspector-title').textContent = label;
     byId('inspector-category').textContent = titleCase(category);
     byId('icon-name').textContent = selection;
+    byId('icon-alias-names').textContent = selectedAliases.join(', ');
+    byId('icon-aliases').hidden = selectedAliases.length === 0;
     largeIcon.innerHTML = draw(selection);
     byId('size-samples').innerHTML = samples.map((size) =>
       `<li><span aria-hidden="true">${draw(selection).replace('width="24" height="24"', `width="${size}" height="${size}"`)}</span><small>${size} px</small></li>`,
@@ -181,15 +209,16 @@
   }
 
   /**
-   * Serializes the selected icon's attributes for HTML or JSX.
+   * Serializes HTML or JSX attributes, including the family in explicit mode.
    *
    * @param {string} packAttribute Family attribute supported by the target.
    * @returns {string[]} Escaped attributes in display order.
    */
   function iconAttributes(packAttribute) {
+    const familyAttribute = inheritStyle.checked ? {} : { [packAttribute]: family };
     const attributes = {
       name: selection,
-      [packAttribute]: family,
+      ...familyAttribute,
       variant: controls.paint.value === 'monochrome' ? 'monochrome' : 'themed',
       size: `${controls.size.value}px`,
       label: icons[selection].label,
@@ -264,6 +293,7 @@
     byId('export-code-label').textContent = `${name} code`;
     copyButton.setAttribute('aria-label', `Copy ${name}`);
     byId('svg-export').hidden = format !== 'svg';
+    byId('export-inherit-mode').hidden = format === 'svg';
     byId('export-setup').hidden = format === 'svg';
     renderExportCode();
   }
@@ -310,6 +340,8 @@
   });
   controls.search.addEventListener('input', renderFilter);
   controls.category.addEventListener('change', renderFilter);
+  clearFiltersButton.addEventListener('click', clearFilters);
+  inheritStyle.addEventListener('change', renderExportCode);
   reduceMotion.addEventListener('change', ({ matches }) => {
     if (matches) switchFamily();
   });

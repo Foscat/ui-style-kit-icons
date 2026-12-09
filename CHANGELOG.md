@@ -10,6 +10,13 @@ All notable changes to UI Style Kit Icons are documented in this file.
 - Per-style paint stylesheet imports and TypeScript declarations for scoped APIs.
 - Compact HTML, React, and SVG format badges with a live code preview and
   copying from the displayed snippet in Icon Studio.
+- An inherited style option for HTML and React snippets, visible icon aliases,
+  and a keyboard-friendly filter reset in Icon Studio.
+
+### Documentation
+
+- Added a Studio quick start and documented family inheritance, SVG asset
+  deployment, and standalone SVG usage.
 
 ## [2.0.0] - 2026-11-08
 

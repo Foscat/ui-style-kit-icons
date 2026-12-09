@@ -36,12 +36,35 @@ silently substituting unrelated artwork.
 
 Select an icon in the Icon Studio and choose **HTML**, **React**, or **SVG** to
 preview its code. **Copy** copies the displayed snippet. HTML gives you a
-`<usk-icon>` element, and the React component can be saved as
-`StudioIcon.jsx`. Both include the selected family, variant, size, and accessible
-label. The SVG preview also offers **Download SVG**.
+`<usk-icon>` element, and the React component can be saved as `StudioIcon.jsx`.
+Both include the selected family, variant, size, and accessible label. Check
+**Inherit style from app** to omit the family attribute from either snippet.
+The inspector lists registered aliases alongside the canonical name. Search
+by name, label, keyword, or alias, and use **Clear filters** to restore the
+full catalog.
 
-Register the custom element once at your app's entry point. Set its asset base
-to the directory where you serve your icons.
+### Let icons follow your app's style
+
+The full runtime resolves the family from an explicit `pack`, the nearest
+`data-icon-pack` (including on the icon), the nearest `data-ui`, then its
+default family, Organic Modern. For example, this icon follows Minimal SaaS
+and inherits its text color.
+
+```html
+<section data-ui="minimal-saas" data-theme="midnight-gold" data-mode="dark">
+  <button type="button">
+    <usk-icon name="save" variant="monochrome"></usk-icon>
+    Save changes
+  </button>
+</section>
+```
+
+### Deploy the assets
+
+Register the custom element once at your app's entry point. Copy each family
+and variant you use from the installed package to a public directory, preserving
+the `svg/<family>/` and `monochrome/<family>/` paths. Set the runtime's asset base
+to the public package root. This example uses a same-origin directory.
 
 ```js
 import { setAssetBaseUrl } from "ui-style-kit-icons/element";
@@ -49,10 +72,16 @@ import { setAssetBaseUrl } from "ui-style-kit-icons/element";
 setAssetBaseUrl("/vendor/ui-style-kit-icons/");
 ```
 
-Keep the package's `svg/<family>/` and `monochrome/<family>/` paths for the
-assets you serve. Load the [paint stylesheet](#install) for themed icons.
-Monochrome icons inherit the surrounding text color. For a smaller runtime,
-register a [matching slice](#scoped-imports) at the same app boundary.
+Load the [paint stylesheet](#install) for themed icons. For a smaller runtime,
+register a [matching slice](#scoped-imports) at the same app boundary. If an
+icon fails to render, confirm `customElements.get("usk-icon")` returns the
+registered element class and the URL from `resolveIconUrl(name, family)`
+serves the SVG. Use `iconNames(family)` or the [icon contract](contract/icon-contract.md)
+to check names and aliases.
+
+For standalone HTML, choose **SVG** and copy the inline markup, or download
+it with **Download SVG**. Themed SVG exports capture the active palette and
+mode. Monochrome SVGs inherit `currentColor` when embedded inline.
 
 ## Scoped imports
 

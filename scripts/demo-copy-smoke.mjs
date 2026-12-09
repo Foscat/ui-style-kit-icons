@@ -21,7 +21,7 @@ const expectedReact = [
 ].join("\n");
 
 /**
- * Exercises the code preview, copy and download actions, and keyboard fallback.
+ * Exercises catalog discovery, code preview, clipboard, and keyboard fallback.
  *
  * @param {Browser} browser Playwright browser.
  * @param {string} baseUrl Local studio URL.
@@ -43,22 +43,48 @@ export async function verifyDemoCopy(browser, baseUrl) {
     const svgBadge = formats.getByRole("button", { name: "SVG", exact: true });
     const preview = page.locator("#export-code");
     const downloadButton = page.getByRole("button", { name: "Download SVG" });
+    const inheritStyle = page.getByRole("checkbox", { name: "Inherit style from app" });
 
     await preview.waitFor();
     assert.equal(await preview.inputValue(), defaultHtml);
     assert.equal(await htmlBadge.getAttribute("aria-pressed"), "true");
     assert.equal(await downloadButton.isVisible(), false);
+    assert.equal(await inheritStyle.isChecked(), false);
+    assert.equal(await preview.getAttribute("readonly"), "");
+
+    const quickStart = page.locator("#consumer-quick-start");
+    assert.equal(await quickStart.evaluate((details) => details.open), false);
+    await quickStart.getByText("Quick start", { exact: true }).click();
+    assert.equal(await quickStart.getByText("npm install ui-style-kit-icons").isVisible(), true);
 
     await page.selectOption("#style", "neo-noir");
     await page.selectOption("#paint", "monochrome");
     await page.selectOption("#size", "32");
-    await page.locator("#search").fill("chart");
+    const reset = page.getByRole("button", { name: "Clear filters" });
+    assert.equal(await reset.isVisible(), false);
+    const search = page.locator("#search");
+    const category = page.locator("#category");
+    await search.fill("chart");
+    await category.selectOption("reports");
     await page.locator('[data-icon="chart-bar"]').click();
+    assert.match(await page.locator("#icon-aliases").innerText(), /\bchart\b/u);
+    await reset.click();
+    assert.equal(await search.inputValue(), "");
+    assert.equal(await category.inputValue(), "");
+    assert.equal(await page.locator("#results").innerText(), "174 icons");
+    assert.equal(await search.evaluate((input) => document.activeElement === input), true);
+    assert.equal(await reset.isVisible(), false);
 
     assert.equal(await preview.inputValue(), expectedHtml);
-    await page.getByRole("button", { name: "Copy HTML", exact: true }).click();
+    await inheritStyle.check();
+    assert.equal(await preview.inputValue(), expectedHtml.replace(' pack="neo-noir"', ""));
+    const copyHtml = page.getByRole("button", { name: "Copy HTML", exact: true });
+    await copyHtml.click();
     await waitForCopyStatus(page, "HTML copied");
     assert.equal(await readClipboardText(page), await preview.inputValue());
+    await inheritStyle.uncheck();
+    await copyHtml.click();
+    await waitForCopyStatus(page, "HTML copied");
 
     await reactBadge.focus();
     await page.keyboard.press("Space");
@@ -69,6 +95,8 @@ export async function verifyDemoCopy(browser, baseUrl) {
     await page.selectOption("#size", "48");
     assert.match(await preview.inputValue(), /size="48px"/u);
     await page.selectOption("#size", "32");
+    await inheritStyle.check();
+    assert.equal(await preview.inputValue(), expectedReact.replace('      data-icon-pack="neo-noir"\n', ""));
     const copyReact = page.getByRole("button", { name: "Copy React", exact: true });
     await copyReact.click();
     await waitForCopyStatus(page, "React copied");
@@ -77,6 +105,7 @@ export async function verifyDemoCopy(browser, baseUrl) {
     await svgBadge.click();
     assert.equal(await svgBadge.getAttribute("aria-pressed"), "true");
     assert.equal(await reactBadge.getAttribute("aria-pressed"), "false");
+    assert.equal(await inheritStyle.isVisible(), false);
     await page.selectOption("#paint", "svg");
     const themedSvg = await preview.inputValue();
     await page.selectOption("#theme", "arctic-indigo");
@@ -101,8 +130,9 @@ export async function verifyDemoCopy(browser, baseUrl) {
     assert.equal(downloadedSvg.replaceAll("\r\n", "\n"), copiedSvg);
 
     await reactBadge.click();
+    assert.equal(await inheritStyle.isChecked(), true);
     await verifyCopyFallback(page, copyReact, await preview.inputValue());
-    console.log("Icon Studio code preview, clipboard, and fallback passed.");
+    console.log("Icon Studio quick start, icon filters, code preview, and clipboard passed.");
   } finally {
     await context.close();
   }

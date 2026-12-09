@@ -79,6 +79,15 @@
       <label class="config-field"><span>Icon paint</span><select class="usk-select" id="paint"><option value="svg">Themed</option><option value="monochrome">One ink</option></select></label>
       <label class="config-field size-control"><span>Icon size</span><select class="usk-select" id="size"><option value="16">16 px</option><option value="20">20 px</option><option value="24" selected>24 px</option><option value="32">32 px</option><option value="48">48 px</option></select></label>
     </section>
+    <details class="usk-card studio-quickstart" id="consumer-quick-start">
+      <summary>Quick start</summary>
+      <p>Install the package and register the icon element in your app.</p>
+      <pre><code>npm install ui-style-kit-icons</code></pre>
+      <pre><code>import "ui-style-kit-icons/element";
+import "ui-style-kit-icons/css.css";</code></pre>
+      <p>Serve the SVG assets from your public directory, then paste an HTML or React snippet from the inspector.</p>
+      <p><a href="https://github.com/Foscat/ui-style-kit-icons#using-copied-icons">Setup and asset deployment</a> · <a href="https://github.com/Foscat/ui-style-kit-icons/blob/main/contract/icon-contract.md">Canonical icon reference</a></p>
+    </details>
     <noscript><p class="usk-alert">Enable JavaScript to switch styles and browse the collection.</p></noscript>
 
     <div class="workspace" id="workspace">
@@ -93,9 +102,10 @@
         <div class="filters" role="group" aria-label="Filter icons">
           <label class="search-field">
             <span class="sr-only">Search icons</span><span class="search-mark" data-glyph="search" aria-hidden="true"></span>
-            <input class="usk-input" id="search" type="search" placeholder="Search icons…">
+            <input class="usk-input" id="search" type="search" placeholder="Search names or aliases…">
           </label>
           <label><span class="sr-only">Category</span><select class="usk-select" id="category"><option value="">All categories</option></select></label>
+          <button class="usk-button filter-reset" data-ui-variant="ghost" id="clear-filters" type="button" hidden>Clear filters</button>
         </div>
         <div id="catalog-motion" class="catalog-motion">
           <div class="catalog" id="icons"></div>
@@ -116,6 +126,7 @@
           <div class="inspector-name">
             <h2 id="inspector-title" tabindex="-1">Home</h2>
             <code id="icon-name">home</code>
+            <p id="icon-aliases" class="export-note" hidden>Aliases <code id="icon-alias-names"></code></p>
           </div>
           <ul class="size-samples" id="size-samples" aria-label="Icon at 16, 24, and 32 pixels"></ul>
           <div class="export-toolbar">
@@ -126,6 +137,10 @@
             </div>
             <button class="usk-button export-button" data-ui-variant="secondary" id="copy" aria-label="Copy HTML" type="button">Copy</button>
           </div>
+          <label class="export-inherit" id="export-inherit-mode">
+            <input id="inherit-style" type="checkbox">
+            <span>Inherit style from app</span>
+          </label>
           <label class="sr-only" id="export-code-label" for="export-code">HTML code</label>
           <textarea class="usk-textarea export-code" id="export-code" rows="5" wrap="soft" spellcheck="false" readonly></textarea>
           <p class="copy-status" id="copy-status" role="status"></p>
