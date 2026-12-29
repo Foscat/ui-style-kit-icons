@@ -1,7 +1,7 @@
 # UI Style Kit Icons contract
 
 - Contract version: `1`
-- Package version: `2.0.1`
+- Package version: `2.1.0`
 - Collection: `01`
 - Families: **20**
 - Required icons per family: **174**

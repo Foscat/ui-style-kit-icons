@@ -1,11 +1,11 @@
 # UI Style Kit Icons
 
-UI Style Kit Icons 2.0.1 publishes 174 canonical icons across 20 theme-aware families.
+UI Style Kit Icons 2.1.0 publishes 174 canonical icons across 20 theme-aware families.
 Every family includes themed and monochrome SVGs on a 24 × 24 grid.
 Collection 01 has 6,960 Regular source SVGs and a generated Bold counterpart
 for each one.
 
-- Package version: `2.0.1`
+- Package version: `2.1.0`
 - Contract version: `1`
 - UI Style Kit CSS compatibility: `ui-style-kit-css >=2.7.1 <3`
 - [Interactive demo](https://foscat.github.io/ui-style-kit-icons/)

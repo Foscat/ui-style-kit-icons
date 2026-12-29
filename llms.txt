@@ -1,6 +1,6 @@
 # UI Style Kit Icons
 
-Source version: 2.0.1
+Source version: 2.1.0
 Contract version: 1
 Collection: 01
 Repository: https://github.com/Foscat/ui-style-kit-icons
