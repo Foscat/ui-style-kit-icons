@@ -93,3 +93,34 @@ test("the supplied artwork matches the locked expanded asset inventory", async (
     assert.equal(await sha256(relativePath), assetHashes[relativePath], relativePath);
   }
 });
+
+test("the build emits bold SVGs and independently addressable sprite symbols for every family", async () => {
+  const expectedIcons = iconIds.map((name) => `${name}.svg`).sort();
+  const expectedSymbols = iconIds.map((name) => `usk-icon-${name}-bold`);
+
+  for (const family of styleIds) {
+    for (const paint of ["svg", "monochrome"]) {
+      const directory = `bold/${paint}/${family}`;
+      assert.deepEqual((await readdir(join(root, directory))).sort(), expectedIcons);
+
+      const stem = paint === "monochrome" ? `${family}.monochrome` : family;
+      for (const file of [
+        `bold/sprites/${stem}.svg`,
+        `bold/inline-sprites/${stem}.inline.svg`
+      ]) {
+        const source = await readFile(join(root, file), "utf8");
+        assert.deepEqual(
+          [...source.matchAll(/<symbol id="([^"]+)"/gu)].map(([, id]) => id),
+          expectedSymbols,
+          file
+        );
+      }
+    }
+  }
+
+  const inheritedStrokeSprite = await readFile(join(root, "bold/sprites/minimal-saas.svg"), "utf8");
+  assert.match(
+    inheritedStrokeSprite,
+    /<symbol id="usk-icon-search-bold" viewBox="0 0 24 24"[^>]+stroke="currentColor"/u
+  );
+});

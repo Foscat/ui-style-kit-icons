@@ -6,7 +6,7 @@
   const scope = document.body;
   const byId = (id) => document.getElementById(id);
   const controls = Object.fromEntries(
-    ['style', 'theme', 'mode', 'paint', 'size', 'search', 'category'].map((id) => [id, byId(id)]),
+    ['style', 'theme', 'mode', 'paint', 'weight', 'size', 'search', 'category'].map((id) => [id, byId(id)]),
   );
   const familyOrder = Object.keys(styles);
   const iconNames = Object.keys(icons);
@@ -58,8 +58,24 @@
     addOption(controls.category, category, titleCase(category));
   }
 
+  /**
+   * Selects the current weight from the catalog with optional inline paint.
+   *
+   * @param {string} name Canonical icon ID.
+   * @param {string} paint Catalog paint key.
+   * @param {boolean} [inline=false] Normalize paint for inline rendering.
+   * @returns {string} SVG markup for the selected artwork.
+   */
+  function iconArtwork(name, paint, inline = false) {
+    const source = artwork[family][paint][name];
+    if (controls.weight.value === 'bold') {
+      return window.IconWeight.createBoldSvg(window.IconPaint.inlineSvg(source));
+    }
+    return inline ? window.IconPaint.inlineSvg(source) : source;
+  }
+
   function draw(name, paint = controls.paint.value) {
-    return window.IconPaint.inlineSvg(artwork[family][paint][name])
+    return iconArtwork(name, paint, true)
       .replace('role="img"', 'aria-hidden="true"')
       .replace(/ aria-label="[^"]*"/, '');
   }
@@ -186,7 +202,7 @@
   }
 
   function exportSvg() {
-    if (controls.paint.value === 'monochrome') return artwork[family].monochrome[selection];
+    if (controls.paint.value === 'monochrome') return iconArtwork(selection, 'monochrome');
     const live = largeIcon.firstElementChild;
     const copy = live.cloneNode(true);
     const originals = [live, ...live.querySelectorAll('*')];
@@ -216,10 +232,12 @@
    */
   function iconAttributes(packAttribute) {
     const familyAttribute = inheritStyle.checked ? {} : { [packAttribute]: family };
+    const weightAttribute = controls.weight.value === 'bold' ? { weight: 'bold' } : {};
     const attributes = {
       name: selection,
       ...familyAttribute,
       variant: controls.paint.value === 'monochrome' ? 'monochrome' : 'themed',
+      ...weightAttribute,
       size: `${controls.size.value}px`,
       label: icons[selection].label,
     };
@@ -334,6 +352,7 @@
     renderExportCode();
   });
   controls.paint.addEventListener('change', renderArtwork);
+  controls.weight.addEventListener('change', renderArtwork);
   controls.size.addEventListener('change', () => {
     scope.style.setProperty('--catalog-size', `${controls.size.value}px`);
     renderExportCode();
@@ -371,7 +390,8 @@
     const url = URL.createObjectURL(new Blob([exportCode.value], { type: 'image/svg+xml' }));
     const link = document.createElement('a');
     link.href = url;
-    link.download = `${family}-${selection}.svg`;
+    const weightSuffix = controls.weight.value === 'bold' ? '-bold' : '';
+    link.download = `${family}-${selection}${weightSuffix}.svg`;
     link.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
     status.textContent = `Downloaded ${icons[selection].label} SVG`;

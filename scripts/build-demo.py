@@ -12,6 +12,7 @@ site = root / 'docs'
 
 
 def build_catalog():
+    """Write the catalog and paint styles with consistent line endings."""
     manifest = json.loads((root / 'manifest.json').read_text())
     styles = manifest['styles']
     icons = manifest['icons']
@@ -27,17 +28,20 @@ def build_catalog():
     }
     catalog = dict(styles=styles, themes=manifest['themes'], icons=icons, artwork=artwork, aliases=manifest.get('aliases', {}))
     data = json.dumps(catalog, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
-    (site / 'assets/catalog.js').write_text(f'window.IconCatalog = {data};\n', encoding='utf-8')
+    (site / 'assets/catalog.js').write_bytes(f'window.IconCatalog = {data};\n'.encode('utf-8'))
 
     paint = root / 'paint'
     names = ['icon-themes.css', *(f'{style}-paint.css' for style in styles)]
     css = '\n'.join((paint / name).read_text(encoding='utf-8') for name in names if (paint / name).exists())
-    (paint / 'all.css').write_text(css, encoding='utf-8')
-    (site / 'assets/icon-paint.css').write_text(css, encoding='utf-8')
+    paint_bytes = css.encode('utf-8')
+    (paint / 'all.css').write_bytes(paint_bytes)
+    (site / 'assets/icon-paint.css').write_bytes(paint_bytes)
 
 
 def data_uri(path):
-    media, _ = guess_type(path.name)
+    """Embed an asset using a media type that works on every build host."""
+    # Windows MIME registries may omit TrueType fonts.
+    media = 'font/ttf' if path.suffix.lower() == '.ttf' else guess_type(path.name)[0]
     if not media:
         raise ValueError(f'No media type for {path}')
     return f'data:{media};base64,{b64encode(path.read_bytes()).decode()}'
@@ -68,7 +72,7 @@ def write_standalone(destination):
     licenses = sorted((site / 'assets/vendor').rglob('*.txt'))
     notice = '\n\n'.join(f'{p.relative_to(site)}\n{p.read_text(encoding="utf-8")}' for p in licenses).replace('-->', '-- >')
     html = html.replace('<head>', '<head>\n<!-- Bundled dependency licenses\n' + notice + '\n-->')
-    destination.write_text(html, encoding='utf-8')
+    destination.write_bytes(html.encode('utf-8'))
 
 
 if __name__ == '__main__':

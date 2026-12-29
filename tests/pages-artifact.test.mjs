@@ -17,6 +17,7 @@ test("Pages artifact publishes the self-contained Collection 01 studio", async (
     "sitemap.xml",
     "site.webmanifest",
     "assets/catalog.js",
+    "assets/bold-artwork.js",
     "assets/demo.js",
     "assets/icon-paint.css",
     "assets/inline-svg.js",
@@ -44,6 +45,8 @@ test("Pages metadata and catalog match the renamed repository and new collection
 
   assert.match(html, new RegExp(escapeRegExp(pagesUrl), "u"));
   assert.match(html, /174 UI symbols across 20 icon families/u);
+  assert.match(html, /<script defer src="\.\/assets\/bold-artwork\.js">/u);
+  assert.match(html, /<select class="usk-select" id="weight">/u);
   assert.match(html, /property="og:image"/u);
   assert.doesNotMatch(html, /ui-style-kit-css-icons/u);
   assert.match(catalog, /"organic-modern"/u);

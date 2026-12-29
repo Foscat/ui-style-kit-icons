@@ -56,6 +56,20 @@ export function directoryUrl(value, baseUrl = moduleBaseUrl) {
 }
 
 /**
+ * Selects the published artwork path for the requested weight.
+ *
+ * @param {string} relativePath Regular SVG path relative to the package root.
+ * @param {"regular" | "bold"} weight Requested artwork weight.
+ * @returns {string} SVG path relative to the package root.
+ * @throws {RangeError} When the weight is outside Collection 01.
+ */
+export function weightedIconPath(relativePath, weight) {
+  if (weight === "regular") return relativePath;
+  if (weight === "bold") return `bold/${relativePath}`;
+  throw new RangeError(`Unknown icon weight "${weight}".`);
+}
+
+/**
  * Detects unsafe CSS resource references inside SVG text.
  *
  * @param {string} value CSS or attribute text.
@@ -179,7 +193,7 @@ async function loadSvg(url) {
  * @param {object} options Runtime configuration.
  * @param {function(string): string} options.normalizeIconName Canonical icon lookup.
  * @param {function(string=): string} options.getPackId Explicit family lookup.
- * @param {function(string, string, (string|URL), string): string} options.resolveIconUrl Artwork URL resolver.
+ * @param {function(string, string, (string|URL), string, string): string} options.resolveIconUrl Artwork URL resolver.
  * @param {function(string=): string} [options.getUiPackId] Ambient style lookup.
  * @param {string} [options.defaultVariant="themed"] Default artwork variant.
  * @param {boolean} [options.strictSelection=false] Enforce the scoped selection on explicit attributes.
@@ -302,7 +316,8 @@ export function createIconElementRuntime({
       "label",
       "size",
       "asset-base",
-      "variant"
+      "variant",
+      "weight"
     ];
 
     #renderId = 0;
@@ -364,6 +379,20 @@ export function createIconElementRuntime({
       }
     }
 
+    /** @returns {string} Requested artwork weight or the regular default. */
+    get weight() {
+      return this.getAttribute("weight") ?? "regular";
+    }
+
+    /** @param {string} value Artwork weight, or an empty value to restore the default. */
+    set weight(value) {
+      if (value) {
+        this.setAttribute("weight", value);
+      } else {
+        this.removeAttribute("weight");
+      }
+    }
+
     /**
      * Reloads artwork after a public property or contextual scope changes.
      *
@@ -373,6 +402,7 @@ export function createIconElementRuntime({
       const renderId = ++this.#renderId;
       const name = normalizeIconName(this.name);
       const variant = this.variant;
+      const weight = this.weight;
       const label = this.getAttribute("label")?.trim();
       const size = this.getAttribute("size")?.trim();
       let packId;
@@ -384,7 +414,8 @@ export function createIconElementRuntime({
           name,
           packId,
           contextualAssetBaseUrl(this),
-          variant
+          variant,
+          weight
         );
       } catch (error) {
         this.#renderError(error, name, variant);
@@ -393,6 +424,7 @@ export function createIconElementRuntime({
 
       this.dataset.pack = packId;
       this.dataset.variant = variant;
+      this.dataset.weight = weight;
       this.toggleAttribute("data-loading", true);
       this.removeAttribute("data-error");
 

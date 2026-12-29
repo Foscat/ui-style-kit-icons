@@ -1,8 +1,11 @@
 import {
   createIconElementRuntime,
   directoryUrl,
-  normalizeKey
+  normalizeKey,
+  weightedIconPath
 } from "./icon-element.js";
+
+/** @typedef {"regular" | "bold"} IconWeight Artwork weight available in every slice. */
 
 /**
  * The runtime exported by every scoped icon entry point.
@@ -10,7 +13,7 @@ import {
  * @typedef {object} ScopedIconApi
  * @property {function(string=): (CustomElementConstructor|undefined)} defineUiStyleIcon Registers the selected icons under `usk-icon` or a supplied tag. A tag owned by another runtime reports an error.
  * @property {function(string=): string[]} iconNames Lists canonical names from the slice in manifest order. An optional family must belong to the slice.
- * @property {function(string, string=, (string|URL)=, string=): string} resolveIconUrl Resolves artwork from a canonical name or alias. Explicit families, icon names, and variants must belong to the slice or the resolver throws a RangeError.
+ * @property {function(string, string=, (string|URL)=, string=, IconWeight=): string} resolveIconUrl Resolves artwork from a canonical name or alias. The fifth argument selects weight and defaults to regular. Explicit families, icon names, and variants must belong to the slice.
  * @property {function((string|URL)): string} setAssetBaseUrl Sets the package-root URL for this slice and refreshes its connected icons.
  * @property {function(): string} getAssetBaseUrl Returns the slice's normalized asset base URL.
  */
@@ -106,14 +109,16 @@ export function createScopedIconRuntime({
    * @param {string} [packOrStyle] Family ID or alias.
    * @param {string | URL} [baseUrl] Override for the package-root URL.
    * @param {string} [variant] Included artwork variant.
+   * @param {IconWeight} [weight="regular"] Artwork weight.
    * @returns {string} Absolute SVG URL.
-   * @throws {RangeError} When any requested selector is outside the slice.
+   * @throws {RangeError} When a requested selector is outside the slice or the weight is unknown.
    */
   function resolveIconUrl(
     name,
     packOrStyle,
     baseUrl = getAssetBaseUrl(),
-    variant = defaultVariant
+    variant = defaultVariant,
+    weight = "regular"
   ) {
     const pack = getPackId(packOrStyle);
     const icon = normalizeIconName(name);
@@ -126,7 +131,8 @@ export function createScopedIconRuntime({
     }
 
     const directory = variant === "monochrome" ? "monochrome" : "svg";
-    return new URL(`${directory}/${pack}/${icon}.svg`, directoryUrl(baseUrl)).href;
+    const relativePath = weightedIconPath(`${directory}/${pack}/${icon}.svg`, weight);
+    return new URL(relativePath, directoryUrl(baseUrl)).href;
   }
 
   return {

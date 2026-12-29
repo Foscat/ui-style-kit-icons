@@ -39,7 +39,9 @@ export async function startScopedFixture(packageRoot) {
     "paint/icon-themes.css",
     "paint/neo-noir-paint.css",
     "svg/neo-noir/home.svg",
-    "monochrome/neo-noir/home.svg"
+    "monochrome/neo-noir/home.svg",
+    "bold/svg/neo-noir/home.svg",
+    "bold/monochrome/neo-noir/home.svg"
   ]) {
     addFile(file);
   }
@@ -63,7 +65,7 @@ export async function startScopedFixture(packageRoot) {
 
     try {
       const data = await readFile(file);
-      if (pathname === "/package/monochrome/neo-noir/home.svg") {
+      if (file.endsWith(join("monochrome", "neo-noir", "home.svg"))) {
         await setTimeout(450);
       }
       response.writeHead(200, { "content-type": mimeTypes[extname(file)] });
@@ -145,7 +147,42 @@ export async function verifyScopedFixture(browser, packageRoot) {
       document.getElementById("mono-status").value === "Ready"
     );
     assert.equal(await page.locator("#mono[data-error]").count(), 0);
-    assert.deepEqual([...requests].sort(), ["/", ...fixture.assetPaths].sort());
+
+    const boldLoading = await page.evaluate(() => {
+      const mono = document.getElementById("mono");
+      document.getElementById("themed").weight = "bold";
+      mono.weight = "bold";
+      return {
+        loading: mono.hasAttribute("data-loading"),
+        width: mono.getBoundingClientRect().width
+      };
+    });
+    assert.deepEqual(boldLoading, { loading: true, width: 32 });
+    await page.waitForFunction(() =>
+      ["mono", "themed"].every((id) =>
+        document.getElementById(id).shadowRoot.querySelector('svg[data-icon-weight="bold"]')
+      )
+    );
+    assert.equal(await page.locator("#mono").getAttribute("data-loading"), null);
+    assert.equal(await page.locator("#mono").getAttribute("aria-label"), "Monochrome home");
+
+    const missingArtwork = "/unavailable/bold/monochrome/neo-noir/home.svg";
+    await page.locator("#mono").evaluate((icon) => icon.setAttribute("asset-base", "/unavailable/"));
+    await page.locator("#mono[data-error]").waitFor();
+    assert.match(await page.locator("#mono-status").textContent(), /Unable to load icon \(404\)/u);
+    assert.equal(await page.locator("#mono[data-loading]").count(), 0);
+
+    await page.locator("#mono").evaluate((icon) => {
+      icon.removeAttribute("asset-base");
+      icon.removeAttribute("weight");
+    });
+    await page.waitForFunction(() => {
+      const mono = document.getElementById("mono");
+      const svg = mono.shadowRoot.querySelector("svg");
+      return svg && !svg.hasAttribute("data-icon-weight") && !mono.hasAttribute("data-loading");
+    });
+    assert.equal(await page.locator("#mono[data-error]").count(), 0);
+    assert.deepEqual([...requests].sort(), ["/", ...fixture.assetPaths, missingArtwork].sort());
     console.log("Scoped icon browser fixture passed.");
   } finally {
     await page.close();

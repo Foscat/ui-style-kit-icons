@@ -2,7 +2,9 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import { buildSlices } from "./build-slices.mjs";
+import { inlineSvg } from "../paint/inline-svg.mjs";
+import { createBoldSvg } from "../src/bold-artwork.mjs";
+import { buildSlices, clearOutput } from "./build-slices.mjs";
 
 const root = process.cwd();
 const packageJson = await readJson("package.json");
@@ -13,6 +15,7 @@ const { UI_STYLE_KIT_CSS_COMPATIBILITY } = await import(
 const iconIds = Object.keys(manifest.icons);
 
 assertCollectionContract();
+await clearOutput(root, "bold");
 
 const packs = [];
 
@@ -56,9 +59,10 @@ await writeFile("dist/registry.json", JSON.stringify(registry, null, 2));
 await writeFile("dist/registry.js", registryModule(registry));
 await writeFile("dist/ui-style-kit-icons.d.ts", typeDefinitions(registry));
 await buildSlices(root, manifest, writeFile);
+await buildStudioBoldArtwork();
 
 console.log(
-  `Built Collection 01 runtime and ${packs.length} families with ${iconIds.length} icons each.`
+  `Built Collection 01 runtime and ${packs.length} families with ${iconIds.length} icons each in Regular and Bold.`
 );
 
 /**
@@ -142,6 +146,16 @@ function buildPackRecord(styleId, style) {
     monochromeSprite: `dist/sprites/${styleId}.monochrome.svg`,
     inlineSprite: `sprite/${styleId}.inline.svg`,
     monochromeInlineSprite: `sprite/${styleId}.monochrome.inline.svg`,
+    boldSprites: {
+      themed: {
+        sprite: `bold/sprites/${styleId}.svg`,
+        inlineSprite: `bold/inline-sprites/${styleId}.inline.svg`
+      },
+      monochrome: {
+        sprite: `bold/sprites/${styleId}.monochrome.svg`,
+        inlineSprite: `bold/inline-sprites/${styleId}.monochrome.inline.svg`
+      }
+    },
     manifest: "manifest.json",
     coreIcons,
     optionalIcons: [],
@@ -150,48 +164,104 @@ function buildPackRecord(styleId, style) {
 }
 
 /**
- * Builds themed and one-ink sprite documents for a family.
+ * Builds bold artwork and both weights of sprites for a family.
  *
  * @param {Record<string, unknown>} pack Public family record.
  * @returns {Promise<void>}
  */
 async function buildSprites(pack) {
-  const variants = [
-    ["themed", "file", pack.sprite, pack.inlineSprite],
-    [
-      "monochrome",
-      "monochromeFile",
-      pack.monochromeSprite,
-      pack.monochromeInlineSprite
-    ]
-  ];
-
-  for (const [variant, fileProperty, externalPath, inlinePath] of variants) {
+  for (const variant of ["themed", "monochrome"]) {
+    const monochrome = variant === "monochrome";
+    const paths = monochrome
+      ? { sprite: pack.monochromeSprite, inlineSprite: pack.monochromeInlineSprite }
+      : { sprite: pack.sprite, inlineSprite: pack.inlineSprite };
     const symbols = [];
+    const boldSymbols = [];
 
     for (const icon of pack.coreIcons) {
-      const svgPath = path.join(root, icon[fileProperty]);
-      const source = normalizeText(await fs.readFile(svgPath, "utf8"));
-      const { inner, viewBox } = extractSvgParts(source, svgPath);
+      const file = monochrome ? icon.monochromeFile : icon.file;
+      const source = normalizeText(await fs.readFile(path.join(root, file), "utf8"));
+      const bold = createBoldSvg(inlineSvg(source));
+      const boldFile = `bold/${file}`;
 
-      symbols.push(`<symbol id="${icon.symbol.slice(1)}" viewBox="${viewBox}">
-  <title>${escapeHtml(icon.label)}</title>
-${indent(inner, "  ")}
-</symbol>`);
+      await writeFile(boldFile, bold);
+      symbols.push(spriteSymbol(source, file, icon));
+      boldSymbols.push(spriteSymbol(bold, boldFile, icon, "bold"));
     }
 
-    const external = `<svg xmlns="http://www.w3.org/2000/svg" data-icon-family="${pack.id}" data-icon-variant="${variant}">
-<defs>
-${symbols.join("\n")}
-</defs>
-</svg>`;
-    const inline = `<svg xmlns="http://www.w3.org/2000/svg" data-icon-family="${pack.id}" data-icon-variant="${variant}" style="display:none">
-${symbols.join("\n")}
-</svg>`;
-
-    await writeFile(externalPath, external);
-    await writeFile(inlinePath, inline);
+    await writeSprites(paths, pack.id, variant, symbols);
+    await writeSprites(pack.boldSprites[variant], pack.id, variant, boldSymbols, "bold");
   }
+}
+
+/**
+ * Wraps artwork in a sprite symbol. Bold symbols carry the original root
+ * paint so strokes and fills inherited by a standalone SVG still render.
+ *
+ * @param {string} source Full SVG document.
+ * @param {string} file Artwork path for diagnostics.
+ * @param {{symbol: string, label: string}} icon Registry icon metadata.
+ * @param {"regular" | "bold"} [weight="regular"] Sprite artwork weight.
+ * @returns {string} One addressable sprite symbol.
+ */
+function spriteSymbol(source, file, icon, weight = "regular") {
+  const { inner, viewBox, paint } = extractSvgParts(source, file);
+  const bold = weight === "bold";
+  const id = icon.symbol.slice(1) + (bold ? "-bold" : "");
+  const inheritedPaint = bold && paint ? ` ${paint}` : "";
+
+  return `<symbol id="${id}" viewBox="${viewBox}"${inheritedPaint}>
+  <title>${escapeHtml(icon.label)}</title>
+${indent(inner, "  ")}
+</symbol>`;
+}
+
+/**
+ * Writes the external and inline sprite documents for an artwork selection.
+ *
+ * @param {{sprite: string, inlineSprite: string}} paths Sprite output paths.
+ * @param {string} family Canonical family ID.
+ * @param {string} variant Artwork paint variant.
+ * @param {string[]} symbols Sprite symbols in manifest order.
+ * @param {"regular" | "bold"} [weight="regular"] Sprite artwork weight.
+ * @returns {Promise<void>}
+ */
+async function writeSprites(paths, family, variant, symbols, weight = "regular") {
+  const boldWeight = weight === "bold" ? ' data-icon-weight="bold"' : "";
+  const opening = `<svg xmlns="http://www.w3.org/2000/svg" data-icon-family="${family}" data-icon-variant="${variant}"${boldWeight}`;
+  const markup = symbols.join("\n");
+
+  await writeFile(paths.sprite, `${opening}>
+<defs>
+${markup}
+</defs>
+</svg>`);
+  await writeFile(paths.inlineSprite, `${opening} style="display:none">
+${markup}
+</svg>`);
+}
+
+/**
+ * Wraps the same artwork generator in a classic script for the static and
+ * standalone Studio. The package build calls this source module directly.
+ *
+ * @returns {Promise<void>}
+ */
+async function buildStudioBoldArtwork() {
+  const source = normalizeText(await fs.readFile(path.join(root, "src/bold-artwork.mjs"), "utf8"));
+  const moduleExport = "export { createBoldSvg };";
+  if (!source.endsWith(moduleExport)) {
+    throw new Error("The Studio bold generator must expose createBoldSvg.");
+  }
+
+  await writeFile("docs/assets/bold-artwork.js", `// Generated from src/bold-artwork.mjs by npm run build.
+(() => {
+  "use strict";
+
+${indent(source.slice(0, -moduleExport.length).trimEnd(), "  ")}
+
+  window.IconWeight = { createBoldSvg };
+})();`);
 }
 
 /**
@@ -199,7 +269,7 @@ ${symbols.join("\n")}
  *
  * @param {string} source SVG source.
  * @param {string} svgPath Source path used in validation errors.
- * @returns {{inner: string, viewBox: string}} Sprite-ready SVG parts.
+ * @returns {{inner: string, viewBox: string, paint: string}} Sprite-ready SVG parts.
  */
 function extractSvgParts(source, svgPath) {
   const openMatch = source.match(/<svg\b([^>]*)>/iu);
@@ -221,7 +291,11 @@ function extractSvgParts(source, svgPath) {
     .replace(/<desc\b[\s\S]*?<\/desc>/iu, "")
     .trim();
 
-  return { inner, viewBox };
+  const paint = (openMatch[1].match(
+    /(?<=\s)(?:fill(?:-opacity|-rule)?|stroke(?:-opacity|-width|-linecap|-linejoin|-miterlimit)?|style)="[^"]*"/gu
+  ) ?? []).join(" ");
+
+  return { inner, viewBox, paint };
 }
 
 /**
@@ -267,6 +341,7 @@ function typeDefinitions(registryValue) {
   return `export type IconName = ${iconNames};
 export type IconPack = ${packIds};
 export type IconVariant = "themed" | "monochrome";
+export type IconWeight = "regular" | "bold";
 export type UiStyleKitCssTheme = ${themes};
 export type UiStyleKitCssMode = ${modes};
 export interface IconRecord {
@@ -300,6 +375,7 @@ export interface PackRecord {
   monochromeSprite: string;
   inlineSprite: string;
   monochromeInlineSprite: string;
+  boldSprites: Record<IconVariant, { sprite: string; inlineSprite: string }>;
   manifest: "manifest.json";
   coreIcons: IconRecord[];
   optionalIcons: [];
@@ -340,9 +416,9 @@ export declare function getPack(packOrStyle?: string): PackRecord;
 export declare function setDefaultPack(packOrStyle: string): IconPack;
 export declare function setAssetBaseUrl(value: string | URL): string;
 export declare function getAssetBaseUrl(): string;
-export declare function resolveIconUrl(name: string, packOrStyle?: string, baseUrl?: string | URL, variant?: IconVariant): string;
+export declare function resolveIconUrl(name: string, packOrStyle?: string, baseUrl?: string | URL, variant?: IconVariant, weight?: IconWeight): string;
 export declare function iconNames(packOrStyle?: string): IconName[];
-export declare class UiStyleIconElement extends HTMLElement { name: string; readonly pack: IconPack; variant: IconVariant; refresh(): void; }
+export declare class UiStyleIconElement extends HTMLElement { name: string; readonly pack: IconPack; variant: IconVariant; weight: IconWeight; refresh(): void; }
 export declare function defineUiStyleIcon(tagName?: string): typeof UiStyleIconElement;
 declare global {
   interface HTMLElementTagNameMap {

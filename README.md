@@ -1,8 +1,9 @@
 # UI Style Kit Icons
 
 UI Style Kit Icons 2.0.1 publishes 174 canonical icons across 20 theme-aware families.
-Every family includes themed and monochrome SVGs on a
-24 × 24 grid, for 6,960 source assets in Collection 01.
+Every family includes themed and monochrome SVGs on a 24 × 24 grid.
+Collection 01 has 6,960 Regular source SVGs and a generated Bold counterpart
+for each one.
 
 - Package version: `2.0.1`
 - Contract version: `1`
@@ -26,6 +27,7 @@ import "ui-style-kit-icons/css.css";
 <usk-icon name="home" pack="organic-modern"></usk-icon>
 <usk-icon name="chart" pack="technical-blueprint"></usk-icon>
 <usk-icon name="warehouse" pack="industrial-utility" variant="monochrome"></usk-icon>
+<usk-icon name="warehouse" pack="industrial-utility" variant="monochrome" weight="bold"></usk-icon>
 ```
 
 The runtime resolves supported icon aliases such as `chart` to
@@ -37,7 +39,9 @@ silently substituting unrelated artwork.
 Select an icon in the Icon Studio and choose **HTML**, **React**, or **SVG** to
 preview its code. **Copy** copies the displayed snippet. HTML gives you a
 `<usk-icon>` element, and the React component can be saved as `StudioIcon.jsx`.
-Both include the selected family, variant, size, and accessible label. Check
+Choose **Bold** under **Icon weight** to preview heavier artwork at the same
+size. HTML and React snippets include `weight="bold"` when selected, along
+with the selected family, variant, size, and accessible label. Check
 **Inherit style from app** to omit the family attribute from either snippet.
 The inspector lists registered aliases alongside the canonical name. Search
 by name, label, keyword, or alias, and use **Clear filters** to restore the
@@ -61,10 +65,11 @@ and inherits its text color.
 
 ### Deploy the assets
 
-Register the custom element once at your app's entry point. Copy each family
-and variant you use from the installed package to a public directory, preserving
-the `svg/<family>/` and `monochrome/<family>/` paths. Set the runtime's asset base
-to the public package root. This example uses a same-origin directory.
+Register the custom element once at your app's entry point. Copy the artwork
+you use from the installed package to a public directory. Preserve the
+`svg/<family>/` and `monochrome/<family>/` paths for Regular artwork and the
+`bold/svg/<family>/` and `bold/monochrome/<family>/` paths for Bold artwork.
+Set the runtime's asset base to the public package root.
 
 ```js
 import { setAssetBaseUrl } from "ui-style-kit-icons/element";
@@ -107,6 +112,7 @@ setAssetBaseUrl("/vendor/ui-style-kit-icons/");
 defineUiStyleIcon();
 
 const homeUrl = resolveIconUrl("home");
+const boldHomeUrl = resolveIconUrl("home", undefined, undefined, "monochrome", "bold");
 ```
 
 ```html
@@ -128,9 +134,10 @@ without registering an element.
 The npm tarball contains the full collection. A scoped entry loads the selected
 metadata and fetches SVGs on demand. When bundling the runtime for the web, host
 the SVG files used by the app under its asset base, keeping their
-`svg/<family>/` or `monochrome/<family>/` paths. Use `iconNames()` to list the
+package-relative paths. Use `iconNames()` to list the
 canonical IDs in a slice. See the [generated scoped API](contract/scoped-api.md)
-for the supported runtime functions.
+for the supported runtime functions. Both weights are available inside every
+slice.
 
 ## Public package surface
 
@@ -143,6 +150,15 @@ for the supported runtime functions.
 - `ui-style-kit-icons/inline-svg` — browser-safe inline SVG normalization
 - `ui-style-kit-icons/svg/<family>/<icon-id>.svg` — themed artwork
 - `ui-style-kit-icons/monochrome/<family>/<icon-id>.svg` — one-ink artwork
+- `ui-style-kit-icons/bold/svg/<family>/<icon-id>.svg` — bold themed artwork
+- `ui-style-kit-icons/bold/monochrome/<family>/<icon-id>.svg` — bold one-ink artwork
+
+Bold sprite files are available under `ui-style-kit-icons/bold/sprites/` and
+`ui-style-kit-icons/bold/inline-sprites/`. For example, use
+`neo-noir.monochrome.svg` for the external one-ink sprite or
+`neo-noir.monochrome.inline.svg` for its inline counterpart. Reference a bold
+symbol as `#usk-icon-<icon-id>-bold`. The registry lists both paint choices
+in `getPack(family).boldSprites`.
 
 The default family is Organic Modern. Use `pack` or `data-icon-pack` to
 select another family and `variant="monochrome"` for one-ink artwork.
@@ -180,6 +196,7 @@ The custom element accepts these public attributes:
 - `name` — canonical icon name or supported alias.
 - `pack` — canonical family ID or supported family alias.
 - `variant` — `themed` or `monochrome`.
+- `weight` — `regular` (the default) or `bold` for either paint variant.
 - `label="Accessible name"` — exposes a meaningful icon to assistive technology;
   omit it when adjacent text already names the action.
 - `asset-base` — overrides the asset root for one element.

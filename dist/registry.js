@@ -278,6 +278,16 @@ export const packs = [
     "monochromeSprite": "dist/sprites/minimal-saas.monochrome.svg",
     "inlineSprite": "sprite/minimal-saas.inline.svg",
     "monochromeInlineSprite": "sprite/minimal-saas.monochrome.inline.svg",
+    "boldSprites": {
+      "themed": {
+        "sprite": "bold/sprites/minimal-saas.svg",
+        "inlineSprite": "bold/inline-sprites/minimal-saas.inline.svg"
+      },
+      "monochrome": {
+        "sprite": "bold/sprites/minimal-saas.monochrome.svg",
+        "inlineSprite": "bold/inline-sprites/minimal-saas.monochrome.inline.svg"
+      }
+    },
     "manifest": "manifest.json",
     "coreIcons": [
       {
@@ -2747,6 +2757,16 @@ export const packs = [
     "monochromeSprite": "dist/sprites/bento.monochrome.svg",
     "inlineSprite": "sprite/bento.inline.svg",
     "monochromeInlineSprite": "sprite/bento.monochrome.inline.svg",
+    "boldSprites": {
+      "themed": {
+        "sprite": "bold/sprites/bento.svg",
+        "inlineSprite": "bold/inline-sprites/bento.inline.svg"
+      },
+      "monochrome": {
+        "sprite": "bold/sprites/bento.monochrome.svg",
+        "inlineSprite": "bold/inline-sprites/bento.monochrome.inline.svg"
+      }
+    },
     "manifest": "manifest.json",
     "coreIcons": [
       {
@@ -5216,6 +5236,16 @@ export const packs = [
     "monochromeSprite": "dist/sprites/maximalist.monochrome.svg",
     "inlineSprite": "sprite/maximalist.inline.svg",
     "monochromeInlineSprite": "sprite/maximalist.monochrome.inline.svg",
+    "boldSprites": {
+      "themed": {
+        "sprite": "bold/sprites/maximalist.svg",
+        "inlineSprite": "bold/inline-sprites/maximalist.inline.svg"
+      },
+      "monochrome": {
+        "sprite": "bold/sprites/maximalist.monochrome.svg",
+        "inlineSprite": "bold/inline-sprites/maximalist.monochrome.inline.svg"
+      }
+    },
     "manifest": "manifest.json",
     "coreIcons": [
       {
@@ -7685,6 +7715,16 @@ export const packs = [
     "monochromeSprite": "dist/sprites/bauhaus.monochrome.svg",
     "inlineSprite": "sprite/bauhaus.inline.svg",
     "monochromeInlineSprite": "sprite/bauhaus.monochrome.inline.svg",
+    "boldSprites": {
+      "themed": {
+        "sprite": "bold/sprites/bauhaus.svg",
+        "inlineSprite": "bold/inline-sprites/bauhaus.inline.svg"
+      },
+      "monochrome": {
+        "sprite": "bold/sprites/bauhaus.monochrome.svg",
+        "inlineSprite": "bold/inline-sprites/bauhaus.monochrome.inline.svg"
+      }
+    },
     "manifest": "manifest.json",
     "coreIcons": [
       {
@@ -10154,6 +10194,16 @@ export const packs = [
     "monochromeSprite": "dist/sprites/tactile.monochrome.svg",
     "inlineSprite": "sprite/tactile.inline.svg",
     "monochromeInlineSprite": "sprite/tactile.monochrome.inline.svg",
+    "boldSprites": {
+      "themed": {
+        "sprite": "bold/sprites/tactile.svg",
+        "inlineSprite": "bold/inline-sprites/tactile.inline.svg"
+      },
+      "monochrome": {
+        "sprite": "bold/sprites/tactile.monochrome.svg",
+        "inlineSprite": "bold/inline-sprites/tactile.monochrome.inline.svg"
+      }
+    },
     "manifest": "manifest.json",
     "coreIcons": [
       {
@@ -12623,6 +12673,16 @@ export const packs = [
     "monochromeSprite": "dist/sprites/brutalism.monochrome.svg",
     "inlineSprite": "sprite/brutalism.inline.svg",
     "monochromeInlineSprite": "sprite/brutalism.monochrome.inline.svg",
+    "boldSprites": {
+      "themed": {
+        "sprite": "bold/sprites/brutalism.svg",
+        "inlineSprite": "bold/inline-sprites/brutalism.inline.svg"
+      },
+      "monochrome": {
+        "sprite": "bold/sprites/brutalism.monochrome.svg",
+        "inlineSprite": "bold/inline-sprites/brutalism.monochrome.inline.svg"
+      }
+    },
     "manifest": "manifest.json",
     "coreIcons": [
       {
@@ -15092,6 +15152,16 @@ export const packs = [
     "monochromeSprite": "dist/sprites/cyberpunk.monochrome.svg",
     "inlineSprite": "sprite/cyberpunk.inline.svg",
     "monochromeInlineSprite": "sprite/cyberpunk.monochrome.inline.svg",
+    "boldSprites": {
+      "themed": {
+        "sprite": "bold/sprites/cyberpunk.svg",
+        "inlineSprite": "bold/inline-sprites/cyberpunk.inline.svg"
+      },
+      "monochrome": {
+        "sprite": "bold/sprites/cyberpunk.monochrome.svg",
+        "inlineSprite": "bold/inline-sprites/cyberpunk.monochrome.inline.svg"
+      }
+    },
     "manifest": "manifest.json",
     "coreIcons": [
       {
@@ -17561,6 +17631,16 @@ export const packs = [
     "monochromeSprite": "dist/sprites/y2k.monochrome.svg",
     "inlineSprite": "sprite/y2k.inline.svg",
     "monochromeInlineSprite": "sprite/y2k.monochrome.inline.svg",
+    "boldSprites": {
+      "themed": {
+        "sprite": "bold/sprites/y2k.svg",
+        "inlineSprite": "bold/inline-sprites/y2k.inline.svg"
+      },
+      "monochrome": {
+        "sprite": "bold/sprites/y2k.monochrome.svg",
+        "inlineSprite": "bold/inline-sprites/y2k.monochrome.inline.svg"
+      }
+    },
     "manifest": "manifest.json",
     "coreIcons": [
       {
@@ -20030,6 +20110,16 @@ export const packs = [
     "monochromeSprite": "dist/sprites/retro-glass.monochrome.svg",
     "inlineSprite": "sprite/retro-glass.inline.svg",
     "monochromeInlineSprite": "sprite/retro-glass.monochrome.inline.svg",
+    "boldSprites": {
+      "themed": {
+        "sprite": "bold/sprites/retro-glass.svg",
+        "inlineSprite": "bold/inline-sprites/retro-glass.inline.svg"
+      },
+      "monochrome": {
+        "sprite": "bold/sprites/retro-glass.monochrome.svg",
+        "inlineSprite": "bold/inline-sprites/retro-glass.monochrome.inline.svg"
+      }
+    },
     "manifest": "manifest.json",
     "coreIcons": [
       {
@@ -22499,6 +22589,16 @@ export const packs = [
     "monochromeSprite": "dist/sprites/editorial-luxe.monochrome.svg",
     "inlineSprite": "sprite/editorial-luxe.inline.svg",
     "monochromeInlineSprite": "sprite/editorial-luxe.monochrome.inline.svg",
+    "boldSprites": {
+      "themed": {
+        "sprite": "bold/sprites/editorial-luxe.svg",
+        "inlineSprite": "bold/inline-sprites/editorial-luxe.inline.svg"
+      },
+      "monochrome": {
+        "sprite": "bold/sprites/editorial-luxe.monochrome.svg",
+        "inlineSprite": "bold/inline-sprites/editorial-luxe.monochrome.inline.svg"
+      }
+    },
     "manifest": "manifest.json",
     "coreIcons": [
       {
@@ -24968,6 +25068,16 @@ export const packs = [
     "monochromeSprite": "dist/sprites/organic-modern.monochrome.svg",
     "inlineSprite": "sprite/organic-modern.inline.svg",
     "monochromeInlineSprite": "sprite/organic-modern.monochrome.inline.svg",
+    "boldSprites": {
+      "themed": {
+        "sprite": "bold/sprites/organic-modern.svg",
+        "inlineSprite": "bold/inline-sprites/organic-modern.inline.svg"
+      },
+      "monochrome": {
+        "sprite": "bold/sprites/organic-modern.monochrome.svg",
+        "inlineSprite": "bold/inline-sprites/organic-modern.monochrome.inline.svg"
+      }
+    },
     "manifest": "manifest.json",
     "coreIcons": [
       {
@@ -27437,6 +27547,16 @@ export const packs = [
     "monochromeSprite": "dist/sprites/industrial-utility.monochrome.svg",
     "inlineSprite": "sprite/industrial-utility.inline.svg",
     "monochromeInlineSprite": "sprite/industrial-utility.monochrome.inline.svg",
+    "boldSprites": {
+      "themed": {
+        "sprite": "bold/sprites/industrial-utility.svg",
+        "inlineSprite": "bold/inline-sprites/industrial-utility.inline.svg"
+      },
+      "monochrome": {
+        "sprite": "bold/sprites/industrial-utility.monochrome.svg",
+        "inlineSprite": "bold/inline-sprites/industrial-utility.monochrome.inline.svg"
+      }
+    },
     "manifest": "manifest.json",
     "coreIcons": [
       {
@@ -29906,6 +30026,16 @@ export const packs = [
     "monochromeSprite": "dist/sprites/technical-blueprint.monochrome.svg",
     "inlineSprite": "sprite/technical-blueprint.inline.svg",
     "monochromeInlineSprite": "sprite/technical-blueprint.monochrome.inline.svg",
+    "boldSprites": {
+      "themed": {
+        "sprite": "bold/sprites/technical-blueprint.svg",
+        "inlineSprite": "bold/inline-sprites/technical-blueprint.inline.svg"
+      },
+      "monochrome": {
+        "sprite": "bold/sprites/technical-blueprint.monochrome.svg",
+        "inlineSprite": "bold/inline-sprites/technical-blueprint.monochrome.inline.svg"
+      }
+    },
     "manifest": "manifest.json",
     "coreIcons": [
       {
@@ -32375,6 +32505,16 @@ export const packs = [
     "monochromeSprite": "dist/sprites/art-deco.monochrome.svg",
     "inlineSprite": "sprite/art-deco.inline.svg",
     "monochromeInlineSprite": "sprite/art-deco.monochrome.inline.svg",
+    "boldSprites": {
+      "themed": {
+        "sprite": "bold/sprites/art-deco.svg",
+        "inlineSprite": "bold/inline-sprites/art-deco.inline.svg"
+      },
+      "monochrome": {
+        "sprite": "bold/sprites/art-deco.monochrome.svg",
+        "inlineSprite": "bold/inline-sprites/art-deco.monochrome.inline.svg"
+      }
+    },
     "manifest": "manifest.json",
     "coreIcons": [
       {
@@ -34844,6 +34984,16 @@ export const packs = [
     "monochromeSprite": "dist/sprites/clay.monochrome.svg",
     "inlineSprite": "sprite/clay.inline.svg",
     "monochromeInlineSprite": "sprite/clay.monochrome.inline.svg",
+    "boldSprites": {
+      "themed": {
+        "sprite": "bold/sprites/clay.svg",
+        "inlineSprite": "bold/inline-sprites/clay.inline.svg"
+      },
+      "monochrome": {
+        "sprite": "bold/sprites/clay.monochrome.svg",
+        "inlineSprite": "bold/inline-sprites/clay.monochrome.inline.svg"
+      }
+    },
     "manifest": "manifest.json",
     "coreIcons": [
       {
@@ -37313,6 +37463,16 @@ export const packs = [
     "monochromeSprite": "dist/sprites/data-terminal.monochrome.svg",
     "inlineSprite": "sprite/data-terminal.inline.svg",
     "monochromeInlineSprite": "sprite/data-terminal.monochrome.inline.svg",
+    "boldSprites": {
+      "themed": {
+        "sprite": "bold/sprites/data-terminal.svg",
+        "inlineSprite": "bold/inline-sprites/data-terminal.inline.svg"
+      },
+      "monochrome": {
+        "sprite": "bold/sprites/data-terminal.monochrome.svg",
+        "inlineSprite": "bold/inline-sprites/data-terminal.monochrome.inline.svg"
+      }
+    },
     "manifest": "manifest.json",
     "coreIcons": [
       {
@@ -39782,6 +39942,16 @@ export const packs = [
     "monochromeSprite": "dist/sprites/paper-editorial.monochrome.svg",
     "inlineSprite": "sprite/paper-editorial.inline.svg",
     "monochromeInlineSprite": "sprite/paper-editorial.monochrome.inline.svg",
+    "boldSprites": {
+      "themed": {
+        "sprite": "bold/sprites/paper-editorial.svg",
+        "inlineSprite": "bold/inline-sprites/paper-editorial.inline.svg"
+      },
+      "monochrome": {
+        "sprite": "bold/sprites/paper-editorial.monochrome.svg",
+        "inlineSprite": "bold/inline-sprites/paper-editorial.monochrome.inline.svg"
+      }
+    },
     "manifest": "manifest.json",
     "coreIcons": [
       {
@@ -42251,6 +42421,16 @@ export const packs = [
     "monochromeSprite": "dist/sprites/neo-noir.monochrome.svg",
     "inlineSprite": "sprite/neo-noir.inline.svg",
     "monochromeInlineSprite": "sprite/neo-noir.monochrome.inline.svg",
+    "boldSprites": {
+      "themed": {
+        "sprite": "bold/sprites/neo-noir.svg",
+        "inlineSprite": "bold/inline-sprites/neo-noir.inline.svg"
+      },
+      "monochrome": {
+        "sprite": "bold/sprites/neo-noir.monochrome.svg",
+        "inlineSprite": "bold/inline-sprites/neo-noir.monochrome.inline.svg"
+      }
+    },
     "manifest": "manifest.json",
     "coreIcons": [
       {
@@ -44720,6 +44900,16 @@ export const packs = [
     "monochromeSprite": "dist/sprites/neumorphism.monochrome.svg",
     "inlineSprite": "sprite/neumorphism.inline.svg",
     "monochromeInlineSprite": "sprite/neumorphism.monochrome.inline.svg",
+    "boldSprites": {
+      "themed": {
+        "sprite": "bold/sprites/neumorphism.svg",
+        "inlineSprite": "bold/inline-sprites/neumorphism.inline.svg"
+      },
+      "monochrome": {
+        "sprite": "bold/sprites/neumorphism.monochrome.svg",
+        "inlineSprite": "bold/inline-sprites/neumorphism.monochrome.inline.svg"
+      }
+    },
     "manifest": "manifest.json",
     "coreIcons": [
       {
@@ -47189,6 +47379,16 @@ export const packs = [
     "monochromeSprite": "dist/sprites/retrofuturism.monochrome.svg",
     "inlineSprite": "sprite/retrofuturism.inline.svg",
     "monochromeInlineSprite": "sprite/retrofuturism.monochrome.inline.svg",
+    "boldSprites": {
+      "themed": {
+        "sprite": "bold/sprites/retrofuturism.svg",
+        "inlineSprite": "bold/inline-sprites/retrofuturism.inline.svg"
+      },
+      "monochrome": {
+        "sprite": "bold/sprites/retrofuturism.monochrome.svg",
+        "inlineSprite": "bold/inline-sprites/retrofuturism.monochrome.inline.svg"
+      }
+    },
     "manifest": "manifest.json",
     "coreIcons": [
       {

@@ -9,7 +9,7 @@ Demo: https://foscat.github.io/ui-style-kit-icons/
 UI Style Kit Icons publishes 174 semantic icons across 20 families. Each family
 has a theme-aware SVG under svg/<family>/ and a one-ink SVG under
 monochrome/<family>/. The 6,960 authoritative asset hashes are recorded in
-reference/asset-hashes.json.
+reference/asset-hashes.json. The build derives bold artwork from those assets.
 
 Primary imports:
 
@@ -25,11 +25,14 @@ Primary imports:
 - ui-style-kit-icons/inline-svg
 - ui-style-kit-icons/svg/<family>/<icon-id>.svg
 - ui-style-kit-icons/monochrome/<family>/<icon-id>.svg
+- ui-style-kit-icons/bold/svg/<family>/<icon-id>.svg
+- ui-style-kit-icons/bold/monochrome/<family>/<icon-id>.svg
 
 The full runtime checks pack, the nearest data-icon-pack, then the nearest
 data-ui. The default family is Organic Modern. Use variant="monochrome" for
-one-ink artwork. Serve SVG assets at their package-relative paths and point
-setAssetBaseUrl() at the public package root.
+one-ink artwork and weight="bold" for heavier artwork in either paint variant.
+Regular is the default. Serve SVG assets at their package-relative paths and
+point setAssetBaseUrl() at the public package root.
 
 Combine slice selectors in style, category, variant order. For example,
 ui-style-kit-icons/slices/style/neo-noir/category/navigation/monochrome exposes
@@ -40,8 +43,8 @@ The paint layer aligns with ui-style-kit-css >=2.7.1 <3 and supports 25 palettes
 in light, dark, and contrast modes. Motion Style CSS 1.0.0 is vendored only for
 the demo's lifecycle choreography.
 
-Icon Studio shows canonical names and registered aliases. Choose an HTML,
-React, or SVG format to preview the exact snippet before copying it. Inherit
+Icon Studio previews Regular and Bold and shows canonical names and aliases.
+Choose HTML, React, or SVG to preview the exact snippet before copying it. Inherit
 style from app omits the family from element and React snippets. Choose SVG
 for offline inline markup or an SVG download.
 

@@ -8,9 +8,17 @@
     "themed",
     "monochrome"
   ],
+  "weights": [
+    "regular",
+    "bold"
+  ],
   "sourcePatterns": [
     "svg/<family>/<icon-id>.svg",
     "monochrome/<family>/<icon-id>.svg"
+  ],
+  "boldAssetPatterns": [
+    "bold/svg/<family>/<icon-id>.svg",
+    "bold/monochrome/<family>/<icon-id>.svg"
   ],
   "icons": [
     {

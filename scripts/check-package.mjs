@@ -8,7 +8,8 @@ const args = npmExecPath
   : ["pack", "--dry-run", "--json", "--ignore-scripts"];
 const result = spawnSync(command, args, {
   cwd: process.cwd(),
-  encoding: "utf8"
+  encoding: "utf8",
+  maxBuffer: 4_000_000
 });
 
 if (result.status !== 0) {
@@ -25,6 +26,10 @@ const required = [
   "LICENSE",
   "README.md",
   "SECURITY.md",
+  "bold/inline-sprites/organic-modern.monochrome.inline.svg",
+  "bold/monochrome/organic-modern/home.svg",
+  "bold/sprites/organic-modern.svg",
+  "bold/svg/organic-modern/home.svg",
   "contract/icon-contract.json",
   "contract/scoped-api.md",
   "dist/icon-element.js",
@@ -87,7 +92,7 @@ const unexpected = names.filter(
 );
 
 const exceedsSizeBudget =
-  packed.size > 5_000_000 || packed.unpackedSize > 20_000_000;
+  packed.size > 5_000_000 || packed.unpackedSize > 32_000_000;
 
 if (missing.length > 0 || unexpected.length > 0 || exceedsSizeBudget) {
   if (missing.length > 0) {
@@ -110,5 +115,5 @@ if (missing.length > 0 || unexpected.length > 0 || exceedsSizeBudget) {
 }
 
 console.log(
-  `Package dry-run surface passed with ${names.length} files (${packed.size} packed bytes).`
+  `Package dry-run surface passed with ${names.length} files (${packed.size} packed bytes, ${packed.unpackedSize} unpacked bytes).`
 );

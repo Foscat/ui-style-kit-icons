@@ -1,7 +1,8 @@
 import {
   createIconElementRuntime,
   directoryUrl,
-  normalizeKey
+  normalizeKey,
+  weightedIconPath
 } from "./icon-element.js";
 import {
   aliases,
@@ -82,13 +83,16 @@ export function setDefaultPack(packOrStyle) {
  * @param {string} [packOrStyle] Family ID or style alias.
  * @param {string | URL} [baseUrl] Package-root URL.
  * @param {"themed" | "monochrome"} [variant="themed"] Artwork variant.
+ * @param {"regular" | "bold"} [weight="regular"] Artwork weight.
  * @returns {string} Absolute SVG URL.
+ * @throws {RangeError} When the family, icon, variant, or weight is unknown.
  */
 export function resolveIconUrl(
   name,
   packOrStyle,
   baseUrl = getAssetBaseUrl(),
-  variant = "themed"
+  variant = "themed",
+  weight = "regular"
 ) {
   const iconName = normalizeIconName(name);
   const pack = getPack(packOrStyle);
@@ -103,7 +107,7 @@ export function resolveIconUrl(
   }
 
   const relativePath = variant === "monochrome" ? icon.monochromeFile : icon.file;
-  return new URL(relativePath, directoryUrl(baseUrl)).href;
+  return new URL(weightedIconPath(relativePath, weight), directoryUrl(baseUrl)).href;
 }
 
 /**

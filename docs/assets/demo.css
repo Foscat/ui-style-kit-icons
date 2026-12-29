@@ -89,7 +89,7 @@
 .hero-specimen p:not(.kicker) { color: var(--ui-color-muted); font-size: .83rem; line-height: 1.45; }
 .demo-scope .config {
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.15fr) minmax(0, .85fr) minmax(0, .8fr) minmax(0, .6fr);
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, .85fr) minmax(0, .8fr) minmax(0, .7fr);
   align-items: end;
   gap: 12px;
   margin: 0 0 12px;
@@ -228,6 +228,7 @@
 
 @media (max-width: 900px) {
   .demo-scope { --frame: calc(100% - 44px); }
+  .demo-scope .config { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .workspace { grid-template-columns: minmax(0, 1fr) minmax(245px, 270px); gap: 16px; }
 }
 @media (max-width: 680px) {
@@ -237,7 +238,6 @@
   .motifs { max-width: 260px; }
   .motifs > span { aspect-ratio: 1.4; }
   .demo-scope .config { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 22px; }
-  .size-control { grid-column: 1 / -1; }
   .workspace { grid-template-columns: minmax(0, 1fr); }
   .inspector { position: static; }
   .back-to-icons { display: inline-block; }
