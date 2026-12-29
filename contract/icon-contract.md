@@ -6,9 +6,11 @@
 - Families: **20**
 - Required icons per family: **174**
 - Artwork variants: **themed** and **monochrome**
+- Artwork weights: **regular** (default) and **bold**
 
 Every registered family must provide one SVG for every canonical icon in both
 source patterns. Family order and icon order come from `manifest.json`.
+The build derives bold artwork for both variants under the package's `bold/` directory.
 
 ## Categories
 

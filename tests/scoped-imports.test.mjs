@@ -74,6 +74,11 @@ async function verifySlice({ family, category, variant }, icons) {
       `${base}${directory}/${pack}/${expected[0]}.svg`,
       specifier
     );
+    assert.equal(
+      slice.resolveIconUrl(expected[0], undefined, base, appearance, "bold"),
+      `${base}bold/${directory}/${pack}/${expected[0]}.svg`,
+      specifier
+    );
   }
 }
 

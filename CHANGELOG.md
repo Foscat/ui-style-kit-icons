@@ -2,6 +2,14 @@
 
 All notable changes to UI Style Kit Icons are documented in this file.
 
+## [Unreleased]
+
+### Added
+
+- Bold artwork, standalone SVGs, and sprite symbols for every family in both
+  paint variants. Select Bold with the custom element or URL resolver.
+- A Regular/Bold selector in Icon Studio with matching previews and exports.
+
 ## [2.0.1] - 2026-12-09
 
 ### Added

@@ -51,6 +51,8 @@ export async function verifyDemoCopy(browser, baseUrl) {
     assert.equal(await downloadButton.isVisible(), false);
     assert.equal(await inheritStyle.isChecked(), false);
     assert.equal(await preview.getAttribute("readonly"), "");
+    assert.equal(await page.locator("#weight").count(), 1);
+    assert.equal(await page.locator("#weight").inputValue(), "regular");
 
     const quickStart = page.locator("#consumer-quick-start");
     assert.equal(await quickStart.evaluate((details) => details.open), false);
@@ -128,6 +130,38 @@ export async function verifyDemoCopy(browser, baseUrl) {
     assert.equal(download.suggestedFilename(), "neo-noir-chart-bar.svg");
     const downloadedSvg = await readFile(await download.path(), "utf8");
     assert.equal(downloadedSvg.replaceAll("\r\n", "\n"), copiedSvg);
+
+    await page.selectOption("#weight", "bold");
+    assert.equal(await page.locator("#icon-name").innerText(), "chart-bar");
+    assert.equal(await page.locator("#size-samples svg[data-icon-weight=bold]").count(), 3);
+    assert.equal(await page.locator('#icons [data-icon="chart-bar"] svg[data-icon-weight=bold]').count(), 1);
+    const boldSvg = await preview.inputValue();
+    assert.match(boldSvg, /data-icon-weight="bold"/u);
+    assert.match(boldSvg, /currentColor/u);
+    assert.notEqual(boldSvg, copiedSvg);
+    const [boldDownload] = await Promise.all([
+      page.waitForEvent("download"),
+      downloadButton.click()
+    ]);
+    assert.equal(boldDownload.suggestedFilename(), "neo-noir-chart-bar-bold.svg");
+    assert.equal((await readFile(await boldDownload.path(), "utf8")).replaceAll("\r\n", "\n"), boldSvg);
+
+    await htmlBadge.click();
+    assert.equal(
+      await preview.inputValue(),
+      expectedHtml.replace(' pack="neo-noir"', "").replace(' size=', ' weight="bold" size=')
+    );
+    await reactBadge.click();
+    assert.match(await preview.inputValue(), /weight="bold"/u);
+    await svgBadge.click();
+    await page.selectOption("#paint", "svg");
+    const themedBold = await preview.inputValue();
+    assert.match(themedBold, /data-icon-weight="bold"/u);
+    await page.selectOption("#mode", "contrast");
+    assert.notEqual(await preview.inputValue(), themedBold);
+    await page.selectOption("#paint", "monochrome");
+    await page.selectOption("#weight", "regular");
+    assert.equal(await preview.inputValue(), copiedSvg);
 
     await reactBadge.click();
     assert.equal(await inheritStyle.isChecked(), true);

@@ -17,6 +17,7 @@ assert.equal(contract.packageVersion, packageJson.version);
 assert.equal(contract.collection, manifest.collection);
 assert.equal(contract.requiredIconCount, iconIds.length);
 assert.equal(contract.styleCount, styleIds.length);
+assert.deepEqual(contract.weights, ["regular", "bold"]);
 assert.deepEqual(contract.aliases, manifest.aliases);
 assert.deepEqual(
   contract.icons.map(({ id }) => id),

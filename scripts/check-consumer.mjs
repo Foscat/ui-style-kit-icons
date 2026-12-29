@@ -71,6 +71,10 @@ try {
     "ui-style-kit-icons/inline-sprites/organic-modern.inline.svg",
     "ui-style-kit-icons/svg/organic-modern/home.svg",
     "ui-style-kit-icons/monochrome/organic-modern/home.svg",
+    "ui-style-kit-icons/bold/svg/organic-modern/home.svg",
+    "ui-style-kit-icons/bold/monochrome/organic-modern/home.svg",
+    "ui-style-kit-icons/bold/sprites/organic-modern.svg",
+    "ui-style-kit-icons/bold/inline-sprites/organic-modern.monochrome.inline.svg",
     monochromeSpecifier,
     "ui-style-kit-icons/slices/style/neo-noir/category/navigation/themed"
   ];
@@ -117,6 +121,7 @@ try {
   );
   assert.equal(monochrome.iconNames().length, 12);
   await access(new URL(monochrome.resolveIconUrl("home")));
+  await access(new URL(monochrome.resolveIconUrl("home", undefined, undefined, undefined, "bold")));
   assert.throws(
     () => monochrome.resolveIconUrl("home", undefined, undefined, "themed"),
     RangeError
@@ -166,6 +171,7 @@ function runNpm(args, cwd = root) {
   const result = spawnSync(command, commandArgs, {
     cwd,
     encoding: "utf8",
+    maxBuffer: 4_000_000,
     shell: process.platform === "win32" && !npmExecPath
   });
 

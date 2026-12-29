@@ -69,13 +69,13 @@ export async function buildSlices(root, manifest, writeFile) {
 }
 
 /**
- * Removes the previous generated slice directory after checking its real path.
+ * Removes a generated output directory after checking its real path.
  *
  * @param {string} root Absolute package root.
  * @param {string} directory Relative generated output directory.
  * @returns {Promise<void>}
  */
-async function clearOutput(root, directory) {
+export async function clearOutput(root, directory) {
   const expected = path.join(await fs.realpath(root), directory);
   let actual;
 
@@ -89,7 +89,7 @@ async function clearOutput(root, directory) {
   }
 
   if (actual !== expected) {
-    throw new Error(`Unexpected generated slice directory: ${actual}`);
+    throw new Error(`Unexpected generated output directory: ${actual}`);
   }
   await fs.rm(actual, { recursive: true });
 }
@@ -136,9 +136,10 @@ export const {
   await writeFile(`${output}.d.ts`, `${generated}
 export type IconName = ${iconTypes};
 export type IconVariant = ${variantTypes};
+export type IconWeight = "regular" | "bold";
 export declare function defineUiStyleIcon(tagName?: string): CustomElementConstructor | undefined;
 export declare function iconNames(packOrStyle?: string): IconName[];
-export declare function resolveIconUrl(name: string, packOrStyle?: string, baseUrl?: string | URL, variant?: IconVariant): string;
+export declare function resolveIconUrl(name: string, packOrStyle?: string, baseUrl?: string | URL, variant?: IconVariant, weight?: IconWeight): string;
 export declare function setAssetBaseUrl(value: string | URL): string;
 export declare function getAssetBaseUrl(): string;`);
 }

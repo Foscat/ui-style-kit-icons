@@ -18,9 +18,14 @@ const contract = {
   requiredIconCount: icons.length,
   styleCount: Object.keys(manifest.styles).length,
   variants: ["themed", "monochrome"],
+  weights: ["regular", "bold"],
   sourcePatterns: [
     "svg/<family>/<icon-id>.svg",
     "monochrome/<family>/<icon-id>.svg"
+  ],
+  boldAssetPatterns: [
+    "bold/svg/<family>/<icon-id>.svg",
+    "bold/monochrome/<family>/<icon-id>.svg"
   ],
   icons,
   aliases: manifest.aliases
@@ -48,9 +53,11 @@ const markdown = `# UI Style Kit Icons contract
 - Families: **${contract.styleCount}**
 - Required icons per family: **${contract.requiredIconCount}**
 - Artwork variants: **themed** and **monochrome**
+- Artwork weights: **regular** (default) and **bold**
 
 Every registered family must provide one SVG for every canonical icon in both
 source patterns. Family order and icon order come from \`manifest.json\`.
+The build derives bold artwork for both variants under the package's \`bold/\` directory.
 
 ## Categories
 

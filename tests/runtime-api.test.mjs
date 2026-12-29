@@ -5,6 +5,7 @@ import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { inlineSvg } from "../paint/inline-svg.mjs";
 import {
+  UiStyleIconElement,
   getPack,
   iconNames,
   resolveIconUrl,
@@ -42,6 +43,41 @@ test("runtime resolves Collection 01 families and artwork variants", () => {
   assert.equal(setDefaultPack("bauhaus"), "bauhaus");
   assert.equal(getPack().id, "bauhaus");
   setDefaultPack("organic-modern");
+});
+
+test("weight selection is independent of paint in the full and scoped runtimes", async () => {
+  const slice = await import(
+    "ui-style-kit-icons/slices/style/neo-noir/category/navigation/monochrome"
+  );
+  const base = "https://cdn.example.test/icons/";
+
+  assert.equal(
+    resolveIconUrl("chart", "editorial", base, "themed", "bold"),
+    `${base}bold/svg/editorial-luxe/chart-bar.svg`
+  );
+  assert.equal(
+    resolveIconUrl("home", "bento", base, "monochrome", "bold"),
+    `${base}bold/monochrome/bento/home.svg`
+  );
+  assert.equal(
+    resolveIconUrl("home", "bento", base, "monochrome", "regular"),
+    resolveIconUrl("home", "bento", base, "monochrome")
+  );
+  assert.equal(
+    slice.resolveIconUrl("home", undefined, base, undefined, "bold"),
+    `${base}bold/monochrome/neo-noir/home.svg`
+  );
+  assert.throws(
+    () => slice.resolveIconUrl("home", undefined, base, "themed", "bold"),
+    /outside this slice/u
+  );
+  for (const resolve of [resolveIconUrl, slice.resolveIconUrl]) {
+    assert.throws(
+      () => resolve("home", undefined, base, undefined, "heavy"),
+      /Unknown icon weight/u
+    );
+  }
+  assert.ok(UiStyleIconElement.observedAttributes.includes("weight"));
 });
 
 test("inline SVG normalization preserves theme variables with browser-safe paint", async () => {

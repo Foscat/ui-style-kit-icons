@@ -55,6 +55,10 @@ const publicSubpaths = [
   "ui-style-kit-icons/sprite.svg",
   "ui-style-kit-icons/sprites/organic-modern.svg",
   "ui-style-kit-icons/inline-sprites/organic-modern.inline.svg",
+  "ui-style-kit-icons/bold/svg/organic-modern/home.svg",
+  "ui-style-kit-icons/bold/monochrome/organic-modern/home.svg",
+  "ui-style-kit-icons/bold/sprites/organic-modern.svg",
+  "ui-style-kit-icons/bold/inline-sprites/organic-modern.monochrome.inline.svg",
   "ui-style-kit-icons/svg/organic-modern/home.svg",
   "ui-style-kit-icons/monochrome/organic-modern/home.svg"
 ];
